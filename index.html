@@ -5,10 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Suleiman Mubarak | Software Engineer</title>
   <meta name="description" content="Suleiman Mubarak, software engineer based in Istanbul.">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=arrow_back,arrow_forward,check,close,code,content_copy,fingerprint,folder_open,location_on,lock,mail,school,translate,work&display=block">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=arrow_back,arrow_forward,check,close,code,content_copy,fingerprint,location_on,lock,mail,school,translate,work&display=block">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- Logos: drawn once here, shown with <use href="#name"> -->
+  <svg style="display: none">
+    <symbol id="linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.128 2.062 2.062 0 0 1 0 4.128zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></symbol>
+  </svg>
 
   <!-- THE WALL -->
   <main>
@@ -57,7 +63,6 @@
       <a class="card sticky" href="#file-languages" style="--x:67%; --y:62%; --r:-2deg; --i:6">
         <small><i class="material-symbols-outlined" aria-hidden="true">translate</i> LANGUAGES</small>
         <strong>English, Arabic, Turkish</strong>
-        <span>No interpreter needed</span>
       </a>
 
       <!-- Pins, in front of the cards: cx = card left % × 1.6 + 22.4,  cy = card top % -->
@@ -75,15 +80,26 @@
   </main>
 
 
-  <!-- THE DESK: fax = contact, typewriter = projects -->
+  <!-- THE DESK: business cards = contact, folders = projects -->
   <nav class="desk">
-    <a class="device" href="#file-contact">
-      <span class="sheet fax"><strong>Contact</strong>Direct line</span>
-      <img src="fax.svg" alt="">
+    <a class="pile" href="#file-contact" aria-label="Contact Suleiman Mubarak">
+      <span class="business" style="--r:-7deg"></span>
+      <span class="business" style="--r:5deg"></span>
+      <span class="business">
+        <strong>Suleiman Mubarak</strong>
+        Software engineer
+        <span class="row">
+          <i class="material-symbols-outlined" aria-hidden="true">mail</i>
+          <svg width="1.4em" height="1.4em" fill="currentColor" style="display: block" aria-hidden="true"><use href="#linkedin" /></svg>
+          <svg width="1.4em" height="1.4em" fill="currentColor" style="display: block" aria-hidden="true"><use href="#github" /></svg>
+        </span>
+      </span>
     </a>
-    <a class="device" href="#file-projects">
-      <span class="sheet aged"><strong>Projects</strong>Case open</span>
-      <img src="typewriter.svg" alt="">
+    <a class="pile" href="#file-projects">
+      <span class="folder" style="--r:-6deg"></span>
+      <span class="folder" style="--r:4deg"></span>
+      <span class="folder"><strong>Projects</strong></span>
+      <span class="tape">WORK IN PROGRESS</span>
     </a>
   </nav>
 
@@ -114,7 +130,6 @@
           <h2>SULEIMAN MUBARAK</h2>
           <p>Software engineer focused on frontend, based in Istanbul.</p>
           <p>Works remotely for Logicfarm, a US-based company.</p>
-          <p>Builds web apps that hold up under questioning.</p>
           <strong class="stamp">IDENTIFIED</strong>
         </article>
       </section>
@@ -146,10 +161,10 @@
         <a class="backdrop" href="#" aria-label="Close"></a>
         <article class="paper sticky">
           <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
-          <small><i class="material-symbols-outlined" aria-hidden="true">translate</i> LANGUAGES</small>
-          <h2>NO INTERPRETER NEEDED</h2>
-          <p>Available for interview in <strong>English</strong>, <strong>Arabic</strong> and <strong>Turkish</strong>.</p>
-          <p>Same story in all three.</p>
+          <h2>LANGUAGES</h2>
+          <p>English</p>
+          <p>Arabic</p>
+          <p>Turkish</p>
           <strong class="stamp">TRILINGUAL</strong>
         </article>
       </section>
@@ -184,33 +199,26 @@
         <a class="backdrop" href="#" aria-label="Close"></a>
         <article class="paper aged">
           <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
-          <small><i class="material-symbols-outlined" aria-hidden="true">folder_open</i> PROJECTS</small>
-          <h2>CASE STILL OPEN</h2>
-          <p>The evidence is being gathered. Projects will be filed here soon.</p>
-          <strong class="stamp">IN PROGRESS</strong>
+          <h2>PROJECTS</h2>
+          <p class="tape">WORK IN PROGRESS</p>
         </article>
       </section>
 
       <section class="file" id="file-contact">
         <a class="backdrop" href="#" aria-label="Close"></a>
-        <article class="paper fax">
+        <article class="paper business">
           <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
-          <small><i class="material-symbols-outlined" aria-hidden="true">mail</i> DIRECT LINE</small>
-          <h2>HAVE A LEAD?</h2>
+          <h2>CONTACT</h2>
           <p class="row">
             <a id="email" href="mailto:suleimananwarmubarak@gmail.com"><strong><u>suleimananwarmubarak<wbr>@gmail.com</u></strong></a>
             <button class="button" id="copy" type="button" aria-label="Copy email"><i class="material-symbols-outlined" aria-hidden="true">content_copy</i></button>
           </p>
           <p class="row">
             <a class="button" href="https://www.linkedin.com/in/suleiman-mubarak-b801b9298/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
-              <svg viewBox="0 0 24 24" width="1.4em" height="1.4em" fill="currentColor" style="display: block" aria-hidden="true">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.128 2.062 2.062 0 0 1 0 4.128zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-              </svg>
+              <svg width="1.4em" height="1.4em" fill="currentColor" style="display: block" aria-hidden="true"><use href="#linkedin" /></svg>
             </a>
             <a class="button" href="https://github.com/Suleiman010" target="_blank" rel="noopener" aria-label="GitHub profile">
-              <svg viewBox="0 0 24 24" width="1.4em" height="1.4em" fill="currentColor" style="display: block" aria-hidden="true">
-                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
-              </svg>
+              <svg width="1.4em" height="1.4em" fill="currentColor" style="display: block" aria-hidden="true"><use href="#github" /></svg>
             </a>
           </p>
         </article>
