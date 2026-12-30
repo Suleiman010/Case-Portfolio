@@ -230,9 +230,19 @@ main {
 	border-top: 10px solid #51473d;
 	background: #3c342d;
 }
+.clutter {
+	flex: 1; /* the space between the two piles */
+	height: 17vh;
+	margin-bottom: -5vh;
+}
+.clutter g {
+	filter: drop-shadow(0 2px 2px #0005);
+}
 .pile {
 	width: 14vw;
 	font-size: 1vw;
+	transform: perspective(60vw) rotateX(30deg); /* lies on the desk */
+	transform-origin: bottom;
 }
 .pile > :not(.tape) {
 	aspect-ratio: 5 / 3;
