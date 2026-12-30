@@ -12,16 +12,24 @@
 <body>
 
   <svg style="display: none">
+    <!-- Drawings that are used more than once -->
+    <circle id="pin" cx="8" cy="8" r="7" fill="var(--pin, var(--paper))" stroke="var(--red)" stroke-width="2" />
+    <g id="tape" transform="rotate(-8)">
+      <path stroke="#b39a45" stroke-width="20" d="M-150 0H150" />
+      <path stroke="#222" stroke-width="20" stroke-dasharray="6" transform="skewX(-45)" d="M-150 0H150" />
+      <path stroke="#b39a45" stroke-width="12" d="M-150 0H150" />
+      <text y="2.4" fill="#222" font-size="7.2" font-weight="bold" text-anchor="middle">WORK IN PROGRESS</text>
+    </g>
     <symbol id="linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.128 2.062 2.062 0 0 1 0 4.128zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></symbol>
     <symbol id="github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></symbol>
   </svg>
 
   <!-- THE WALL -->
-  <main>
+  <main class="wall">
     <h1>CASE FILE: SULEIMAN MUBARAK</h1>
 
     <!-- Wall clock -->
-    <svg class="clock" viewBox="-50 -50 100 100" aria-hidden="true">
+    <svg class="clock" viewBox="-50 -50 100 100" font-family="Georgia" font-size="11" font-weight="bold" text-anchor="middle" aria-hidden="true">
       <!-- Wood frame with the face, dark inner rim, 12 hour marks -->
       <circle r="45" fill="var(--paper)" stroke="#51473d" stroke-width="9" />
       <circle r="40" fill="none" stroke="#2b2520" stroke-width="3" />
@@ -39,35 +47,37 @@
     <!-- Window: main.js sets day / dusk / night, clear / cloudy / rain / snow and the text.
          It links to Open-Meteo because their free weather data asks for a credit -->
     <a class="window day cloudy" href="https://open-meteo.com/" target="_blank" rel="noopener" title="Istanbul right now. Weather data by Open-Meteo.com">
-      <svg viewBox="-11 -7 102 124" aria-hidden="true">
+      <svg viewBox="-11 -7 102 170">
         <!-- Sky -->
         <rect width="80" height="100" fill="var(--sky)" />
-        <circle class="sun" cx="58" cy="18" r="6" fill="var(--sun)" />
-        <path class="clouds" fill="var(--clouds)" d="M-4 24a6 6 0 0 1 5-9a10 10 0 0 1 18-3a8 8 0 0 1 12 6a4 4 0 0 1 1 6zM42 31a4 4 0 0 1 2-7a8 8 0 0 1 14-3a7 7 0 0 1 11 4a3 3 0 0 1 1 6z" />
+        <circle class="sun" style="translate: 0 var(--sunset)" cx="58" cy="18" r="6" fill="#d6cba8" />
+        <path class="clouds" fill="color-mix(in srgb, var(--sky) 85%, white)" d="M-4 24a6 6 0 0 1 5-9a10 10 0 0 1 18-3a8 8 0 0 1 12 6a4 4 0 0 1 1 6zM42 31a4 4 0 0 1 2-7a8 8 0 0 1 14-3a7 7 0 0 1 11 4a3 3 0 0 1 1 6z" />
         <!-- Far buildings, near buildings, dark windows, lit windows -->
-        <path fill="var(--far)" d="M0 100V44H8V39H17V50H21V36H24V32H27V24H28V32H31V36H34V50H38V43H48V50H52V39L66 34V50H70V41H80V100z" />
-        <path fill="var(--near)" d="M0 100V74H7V69H5V62L10 57L15 62V69H13V74H24V84L35 74L39 78V73H42V81L46 84V67H56V62H64V67H71V55H72V67H80V100z" />
-        <path stroke="var(--panes)" stroke-width="2.5" stroke-dasharray="3 4" d="M5 79V100M12 79V100M19 79V100M31 87V100M39 87V100M52 72V100M59 72V100M66 72V100M73 72V100" />
-        <path stroke="var(--lights, none)" stroke-width="2.5" d="M12 79v3M19 86v3M31 87v3M52 79v3M66 72v3M66 79v3M73 86v3M12 43v2M26 40v2M61 41v2" />
+        <path fill="color-mix(in srgb, var(--sky) 83%, black)" d="M0 100V44H8V39H17V50H21V36H24V32H27V24H28V32H31V36H34V50H38V43H48V50H52V39L66 34V50H70V41H80V100z" />
+        <path fill="color-mix(in srgb, var(--sky) 42%, black)" d="M0 100V74H7V69H5V62L10 57L15 62V69H13V74H24V84L35 74L39 78V73H42V81L46 84V67H56V62H64V67H71V55H72V67H80V100z" />
+        <path stroke="color-mix(in srgb, var(--sky) 32%, black)" stroke-width="2.5" stroke-dasharray="3 4" d="M5 79V100M12 79V100M19 79V100M31 87V100M39 87V100M52 72V100M59 72V100M66 72V100M73 72V100" />
+        <path class="lights" stroke="#c2a257" stroke-width="2.5" d="M12 79v3M19 86v3M31 87v3M52 79v3M66 72v3M66 79v3M73 86v3M12 43v2M26 40v2M61 41v2" />
         <!-- Each drop line starts sideways behind the frame, so they do not fall in rows -->
-        <path class="drops" fill="none" stroke="#b9c4ca" stroke-width="0.8" d="M18 0H10L4 100M24 0H22L16 100M47 0H34L28 100M51 0H46L40 100M68 0H58L52 100M73 0H70L64 100M83 0H77L71 100" />
-        <!-- Frame, sill -->
+        <path class="drops" fill="none" stroke="#b9c4ca" stroke-width="0.8" stroke-dasharray="0 20" d="M18 0H10L4 100M24 0H22L16 100M47 0H34L28 100M51 0H46L40 100M68 0H58L52 100M73 0H70L64 100M83 0H77L71 100" />
+        <!-- Frame, sill, sign -->
         <path d="M0 0H80V100H0zM0 50H80" fill="none" stroke="#2b2520" stroke-width="6" />
         <path d="M-3-3H83V103H-3zM0 50H80" fill="none" stroke="#51473d" stroke-width="4" />
         <path d="M-10 108H90" stroke="#63574b" stroke-width="6" />
         <path d="M-7 113H87" stroke="#40372f" stroke-width="4" />
+        <path d="M1 127H79V157H1z" fill="var(--paper)" stroke="#51473d" stroke-width="6" />
+        <path d="M3 129H77V155H3z" fill="none" stroke="#2b2520" stroke-width="1.5" />
+        <g font-size="9" font-weight="bold" text-anchor="middle">
+          <text x="40" y="139.5">Istanbul</text>
+          <text x="40" y="150.5" id="weather"></text>
+        </g>
       </svg>
-      <div class="plaque">
-        <span>Istanbul</span>
-        <span id="weather"></span>
-      </div>
     </a>
 
-    <div class="board">
+    <div class="paper board">
 
       <!-- Strings: one from the profile to every card, behind the cards so they don't cross the text.
-           The SVG is 160 x 100 units, the same shape as the board (16:10) -->
-      <svg class="strings" viewBox="0 0 160 100" aria-hidden="true">
+           The SVG is 160 x 100 units, stretched over the board -->
+      <svg class="fill" width="100%" height="100%" viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true">
         <g fill="none" stroke="var(--red)" stroke-width="0.35" stroke-dasharray="1">
           <path pathLength="1" style="--i:8" d="M80 36 L30.4 12" />
           <path pathLength="1" style="--i:9" d="M80 36 L129.6 12" />
@@ -77,41 +87,48 @@
         </g>
       </svg>
 
-      <!-- Cards: --x / --y = position, --r = tilt, --i = order they drop in -->
-      <a class="card folder" href="#file-profile" style="--x:36%; --y:36%; --r:-1deg; --i:1">
+      <!-- Cards: left / top = position, --r = tilt, --i = order they drop in -->
+      <a class="paper folder" href="#file-profile" style="left:36%; top:36%; --r:-1deg; --i:1">
         <small><i class="material-symbols-outlined" aria-hidden="true">fingerprint</i> THE SUBJECT</small>
         <strong>Suleiman Mubarak</strong>
         <span>Software engineer</span>
       </a>
-      <a class="card diploma" href="#file-education" style="--x:5%; --y:12%; --r:-3deg; --i:2">
+      <a class="paper diploma" href="#file-education" style="left:5%; top:12%; --r:-3deg; --i:2">
         <small><i class="material-symbols-outlined" aria-hidden="true">school</i> BACHELOR'S DEGREE</small>
         <strong>Software Engineering</strong>
         <span>Üsküdar University</span>
-        <img class="logo" src="images/uskudar.png" alt="" />
+        <!-- Only the seal: the text of the logo is white -->
+        <svg class="logo" width="3.5em" viewBox="-5 -3 72 68" aria-hidden="true">
+          <rect x="-5" y="-3" width="72" height="68" fill="#fff" />
+          <image href="images/uskudar.png" width="161" height="62" />
+        </svg>
       </a>
-      <a class="card airmail" href="#file-location" style="--x:67%; --y:12%; --r:3deg; --i:3">
+      <a class="paper airmail" href="#file-location" style="left:67%; top:12%; --r:3deg; --i:3">
         <small><i class="material-symbols-outlined" aria-hidden="true">location_on</i> LAST SEEN IN</small>
         <strong>Istanbul, Türkiye</strong>
         <span>Works remotely</span>
       </a>
-      <a class="card lined" href="#file-skills" style="--x:5%; --y:62%; --r:2deg; --i:4">
+      <a class="paper lined" href="#file-skills" style="left:5%; top:62%; --r:2deg; --i:4">
         <small><i class="material-symbols-outlined" aria-hidden="true">code</i> KNOWN SKILLS</small>
         <strong>React, Vue, Next.js</strong>
         <span>TypeScript, JavaScript</span>
       </a>
-      <a class="card graph" href="#file-experience" style="--x:36%; --y:72%; --r:1deg; --i:5">
+      <a class="paper graph" href="#file-experience" style="left:36%; top:72%; --r:1deg; --i:5">
         <small><i class="material-symbols-outlined" aria-hidden="true">work</i> WORK HISTORY</small>
         <strong>Full time at Logicfarm</strong>
         <span>Active since Sep 2025</span>
-        <img class="logo" src="images/logicfarm.png" alt="" />
+        <svg class="logo" width="3.5em" viewBox="-4 -4 56 52" aria-hidden="true">
+          <rect x="-4" y="-4" width="56" height="52" fill="#fff" />
+          <image href="images/logicfarm.png" width="48" height="44" />
+        </svg>
       </a>
-      <a class="card sticky" href="#file-languages" style="--x:67%; --y:62%; --r:-2deg; --i:6">
+      <a class="paper sticky" href="#file-languages" style="left:67%; top:62%; --r:-2deg; --i:6">
         <small><i class="material-symbols-outlined" aria-hidden="true">translate</i> LANGUAGES</small>
         <strong>English, Arabic, Turkish</strong>
       </a>
 
       <!-- Pins, in front of the cards: cx = card left % × 1.6 + 22.4,  cy = card top % -->
-      <svg class="strings" viewBox="0 0 160 100" fill="var(--red)" pointer-events="none" aria-hidden="true">
+      <svg class="fill" width="100%" height="100%" viewBox="0 0 160 100" preserveAspectRatio="none" fill="var(--red)" pointer-events="none" aria-hidden="true">
         <circle style="--i:3" cx="80" cy="36" r="1.2" />
         <circle style="--i:4" cx="30.4" cy="12" r="1.2" />
         <circle style="--i:5" cx="129.6" cy="12" r="1.2" />
@@ -121,35 +138,34 @@
       </svg>
     </div>
 
-    <p class="hint">Select any item to examine it</p>
+    <small>Select any item to examine it</small>
   </main>
 
 
   <!-- THE DESK: business cards = contact, folders = projects -->
   <nav class="desk">
     <div class="pile">
-      <span class="business" style="--r:-6deg; background: #bdb6a7"></span>
-      <div class="business">
-        <i class="material-symbols-outlined side" aria-hidden="true">fingerprint</i>
-        <div class="details">
-          <strong>Suleiman<br>Mubarak</strong>
-          <small>Software engineer</small>
-          <!-- Fills the whole card: a click next to the icons opens the contact file -->
-          <a class="backdrop" href="#file-contact" aria-label="Contact Suleiman Mubarak"></a>
-          <div class="row">
-            <button class="copy" type="button" aria-label="Copy email"><i class="material-symbols-outlined" aria-hidden="true">mail</i></button>
-            <a href="https://www.linkedin.com/in/suleiman-mubarak-b801b9298/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
-              <svg width="1.4em" height="1.4em" fill="currentColor" style="display: block" aria-hidden="true"><use href="#linkedin" /></svg>
-            </a>
-            <a href="https://github.com/Suleiman010" target="_blank" rel="noopener" aria-label="GitHub profile">
-              <svg width="1.4em" height="1.4em" fill="currentColor" style="display: block" aria-hidden="true"><use href="#github" /></svg>
-            </a>
-          </div>
+      <span class="paper fill business" style="--r:-6deg; background: #bdb6a7"></span>
+      <span class="paper fill business" style="--r:-2deg; background: #bdb6a7"></span>
+      <div class="paper fill business">
+        <i class="material-symbols-outlined" style="font-size: 4em" aria-hidden="true">fingerprint</i>
+        <strong>Suleiman<br>Mubarak</strong>
+        <span>Software engineer</span>
+        <!-- Fills the whole card: a click next to the icons opens the contact file -->
+        <a class="fill" href="#file-contact" aria-label="Contact Suleiman Mubarak"></a>
+        <div class="row">
+          <button class="copy" type="button" aria-label="Copy email"><i class="material-symbols-outlined" aria-hidden="true">mail</i></button>
+          <a href="https://www.linkedin.com/in/suleiman-mubarak-b801b9298/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+            <svg width="1.4em" height="1.4em" fill="currentColor" style="display: block" aria-hidden="true"><use href="#linkedin" /></svg>
+          </a>
+          <a href="https://github.com/Suleiman010" target="_blank" rel="noopener" aria-label="GitHub profile">
+            <svg width="1.4em" height="1.4em" fill="currentColor" style="display: block" aria-hidden="true"><use href="#github" /></svg>
+          </a>
         </div>
       </div>
     </div>
     <!-- Notes, a pen and a coffee. scale(1 0.5) lays the page flat on the desk -->
-    <svg class="clutter" viewBox="0 0 320 150" aria-hidden="true">
+    <svg width="100%" height="100%" viewBox="0 -8 320 114" overflow="visible" aria-hidden="true">
       <g transform="translate(62 38) scale(1 0.5) rotate(11)">
         <path fill="#bdb6a7" d="M0 0Q70 6 150-2L154 196Q70 190 3 200z" />
         <path fill="none" stroke="#6a6a68" stroke-width="2" stroke-dasharray="34 8 20 8" d="M18 34q3-9 6 0t5 1 7-1 5 0 6 1 5-1 7 0 5 1 6 0 5-1 7 0 6 1M18 64q3-7 5 0t7 0 5 1 6-1 5 0 7 1 5-1 6 0M18 94q3-9 7 0t5 0 6-1 5 1 7 0 5 0 6-1 7 1 5 0" />
@@ -166,10 +182,12 @@
     </svg>
     <!-- Not clickable for now, the projects are still in progress -->
     <div class="pile">
-      <span class="folder" style="--r:-6deg"></span>
-      <span class="folder" style="--r:4deg"></span>
-      <span class="folder"><strong>Projects</strong></span>
-      <span class="tape">WORK IN PROGRESS</span>
+      <span class="paper fill folder" style="--r:-6deg"></span>
+      <span class="paper fill folder" style="--r:4deg"></span>
+      <span class="paper fill folder">
+        <strong>Projects</strong>
+        <svg class="fill" width="100%" height="100%" viewBox="-50 -30 100 60" role="img" aria-label="Work in progress"><use href="#tape" /></svg>
+      </span>
     </div>
   </nav>
 
@@ -178,131 +196,137 @@
        Desktop: each one pops up when its #id is in the URL.
        Phones: they are pages in one sealed case file (timeline, pages, buttons, cover).
        Each .page needs one link in the timeline. -->
-  <div class="case">
+  <div class="paper case">
 
     <nav class="timeline" aria-label="Case file pages">
-      <a href="#file-profile">Profile</a>
-      <a href="#file-education">Degree</a>
-      <a href="#file-location">City &amp; languages</a>
-      <a href="#file-skills">Skills</a>
-      <a href="#file-experience">Work</a>
-      <a href="#file-projects">Projects</a>
-      <a href="#file-contact">Contact</a>
+      <a href="#file-profile"><svg width="16" height="16"><use href="#pin" /></svg><br>Profile</a>
+      <a href="#file-education"><svg width="16" height="16"><use href="#pin" /></svg><br>Degree</a>
+      <a href="#file-location"><svg width="16" height="16"><use href="#pin" /></svg><br>City &amp; languages</a>
+      <a href="#file-skills"><svg width="16" height="16"><use href="#pin" /></svg><br>Skills</a>
+      <a href="#file-experience"><svg width="16" height="16"><use href="#pin" /></svg><br>Work</a>
+      <a href="#file-projects"><svg width="16" height="16"><use href="#pin" /></svg><br>Projects</a>
+      <a href="#file-contact"><svg width="16" height="16"><use href="#pin" /></svg><br>Contact</a>
     </nav>
 
-    <div class="pages">
+    <section class="file page" id="file-profile">
+      <a class="fill" href="#" aria-label="Close"></a>
+      <article class="paper folder">
+        <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
+        <small><i class="material-symbols-outlined" aria-hidden="true">fingerprint</i> THE SUBJECT</small>
+        <h2>SULEIMAN MUBARAK</h2>
+        <p>Software engineer focused on frontend, based in Istanbul.</p>
+        <p>Works remotely for Logicfarm, a US-based company.</p>
+      </article>
+    </section>
 
-      <section class="file page" id="file-profile">
-        <a class="backdrop" href="#" aria-label="Close"></a>
-        <article class="paper folder">
+    <section class="file page" id="file-education">
+      <a class="fill" href="#" aria-label="Close"></a>
+      <article class="paper diploma">
+        <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
+        <small><i class="material-symbols-outlined" aria-hidden="true">school</i> BACHELOR'S DEGREE</small>
+        <h2>SOFTWARE ENGINEERING</h2>
+        <p>Graduate of Üsküdar University, Istanbul.</p>
+      </article>
+    </section>
+
+    <!-- Two short papers on one page -->
+    <div class="page">
+      <section class="file" id="file-location">
+        <a class="fill" href="#" aria-label="Close"></a>
+        <article class="paper airmail">
           <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
-          <small><i class="material-symbols-outlined" aria-hidden="true">fingerprint</i> THE SUBJECT</small>
-          <h2>SULEIMAN MUBARAK</h2>
-          <p>Software engineer focused on frontend, based in Istanbul.</p>
-          <p>Works remotely for Logicfarm, a US-based company.</p>
+          <small><i class="material-symbols-outlined" aria-hidden="true">location_on</i> LAST KNOWN LOCATION</small>
+          <h2>ISTANBUL, TÜRKIYE</h2>
+          <p>Works remotely for a US-based company.</p>
         </article>
       </section>
 
-      <section class="file page" id="file-education">
-        <a class="backdrop" href="#" aria-label="Close"></a>
-        <article class="paper diploma">
+      <section class="file" id="file-languages">
+        <a class="fill" href="#" aria-label="Close"></a>
+        <article class="paper sticky">
           <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
-          <small><i class="material-symbols-outlined" aria-hidden="true">school</i> BACHELOR'S DEGREE</small>
-          <h2>SOFTWARE ENGINEERING</h2>
-          <p>Graduate of Üsküdar University, Istanbul.</p>
+          <h2>LANGUAGES</h2>
+          <p>English, Arabic, Turkish</p>
         </article>
       </section>
-
-      <!-- Two short papers on one page -->
-      <div class="page">
-        <section class="file" id="file-location">
-          <a class="backdrop" href="#" aria-label="Close"></a>
-          <article class="paper airmail">
-            <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
-            <small><i class="material-symbols-outlined" aria-hidden="true">location_on</i> LAST KNOWN LOCATION</small>
-            <h2>ISTANBUL, TÜRKIYE</h2>
-            <p>Works remotely for a US-based company.</p>
-          </article>
-        </section>
-
-        <section class="file" id="file-languages">
-          <a class="backdrop" href="#" aria-label="Close"></a>
-          <article class="paper sticky">
-            <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
-            <h2>LANGUAGES</h2>
-            <p>English, Arabic, Turkish</p>
-          </article>
-        </section>
-      </div>
-
-      <section class="file page" id="file-skills">
-        <a class="backdrop" href="#" aria-label="Close"></a>
-        <article class="paper lined">
-          <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
-          <small><i class="material-symbols-outlined" aria-hidden="true">code</i> KNOWN SKILLS</small>
-          <h2>REACT, VUE, NEXT.JS</h2>
-          <p><strong>Also on record:</strong> TypeScript, JavaScript</p>
-          <p><strong>Standard procedure:</strong> testing, accessibility</p>
-        </article>
-      </section>
-
-      <section class="file page" id="file-experience">
-        <a class="backdrop" href="#" aria-label="Close"></a>
-        <article class="paper graph">
-          <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
-          <h2>WORK HISTORY</h2>
-          <!-- Newest job first. aria-current = the active one (red pin, bold) -->
-          <ol class="jobs">
-            <li aria-current="true"><strong>Full time at Logicfarm</strong>September 2025 to now</li>
-            <li><strong>Intern at Logicfarm</strong>May 1 to September 2025</li>
-          </ol>
-          <strong class="stamp">ACTIVE</strong>
-        </article>
-      </section>
-
-      <section class="file page" id="file-projects">
-        <a class="backdrop" href="#" aria-label="Close"></a>
-        <article class="paper folder">
-          <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
-          <h2>PROJECTS</h2>
-          <p class="tape">WORK IN PROGRESS</p>
-        </article>
-      </section>
-
-      <section class="file page" id="file-contact">
-        <a class="backdrop" href="#" aria-label="Close"></a>
-        <article class="paper business">
-          <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
-          <i class="material-symbols-outlined side" aria-hidden="true">fingerprint</i>
-          <div class="details">
-            <h2>Suleiman Mubarak</h2>
-            <small>Software engineer</small>
-            <div class="row">
-              <a id="email" href="mailto:suleimananwarmubarak@gmail.com"><u>suleimananwarmubarak<wbr>@gmail.com</u></a>
-              <button class="copy button" type="button" aria-label="Copy email"><i class="material-symbols-outlined" aria-hidden="true">content_copy</i></button>
-            </div>
-            <div class="row">
-              <a class="button row" href="https://www.linkedin.com/in/suleiman-mubarak-b801b9298/" target="_blank" rel="noopener">
-                <svg width="1.4em" height="1.4em" fill="currentColor" style="display: block" aria-hidden="true"><use href="#linkedin" /></svg>
-                LinkedIn
-              </a>
-              <a class="button row" href="https://github.com/Suleiman010" target="_blank" rel="noopener">
-                <svg width="1.4em" height="1.4em" fill="currentColor" style="display: block" aria-hidden="true"><use href="#github" /></svg>
-                GitHub
-              </a>
-            </div>
-          </div>
-        </article>
-      </section>
-
     </div>
 
-    <div class="turns">
-      <button class="back" type="button"><i class="material-symbols-outlined" aria-hidden="true">arrow_back</i> Back</button>
-      <button class="next" type="button">Next <i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></button>
+    <section class="file page" id="file-skills">
+      <a class="fill" href="#" aria-label="Close"></a>
+      <article class="paper lined">
+        <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
+        <small><i class="material-symbols-outlined" aria-hidden="true">code</i> KNOWN SKILLS</small>
+        <h2>REACT, VUE, NEXT.JS</h2>
+        <p><strong>Also on record:</strong> TypeScript, JavaScript</p>
+        <p><strong>Standard procedure:</strong> testing, accessibility</p>
+      </article>
+    </section>
+
+    <section class="file page" id="file-experience">
+      <a class="fill" href="#" aria-label="Close"></a>
+      <article class="paper graph">
+        <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
+        <h2>WORK HISTORY</h2>
+        <!-- Jobs: a string from pin to pin. aria-current = the active one (red pin, bold) -->
+        <p class="row" aria-current="true">
+          <svg width="1.5em" height="1em" viewBox="0 0 24 16" overflow="visible" aria-hidden="true">
+            <path stroke="var(--red)" stroke-width="2" d="M8 8V80" />
+            <use href="#pin" />
+          </svg>
+          <span>Full time at Logicfarm<br>September 2025 to now</span>
+        </p>
+        <p class="row">
+          <svg width="1.5em" height="1em" viewBox="0 0 24 16" aria-hidden="true"><use href="#pin" /></svg>
+          <span><strong>Intern at Logicfarm</strong><br>May 1 to September 2025</span>
+        </p>
+        <svg class="stamp" style="margin-left: auto" width="120" height="66" role="img" aria-label="Active">
+          <g fill="none" stroke="var(--red)" stroke-width="3" transform="rotate(-12 60 33)">
+            <rect x="7" y="12" width="106" height="42" />
+            <text x="60" y="40" fill="var(--red)" stroke="none" font-size="22" font-weight="bold" text-anchor="middle">ACTIVE</text>
+          </g>
+        </svg>
+      </article>
+    </section>
+
+    <section class="file page" id="file-projects">
+      <a class="fill" href="#" aria-label="Close"></a>
+      <article class="paper folder" style="height: 17em">
+        <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
+        <h2>PROJECTS</h2>
+        <svg class="fill" width="100%" height="100%" viewBox="-60 -45 120 90" pointer-events="none" role="img" aria-label="Work in progress"><use href="#tape" /></svg>
+      </article>
+    </section>
+
+    <section class="file page" id="file-contact">
+      <a class="fill" href="#" aria-label="Close"></a>
+      <article class="paper business">
+        <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
+        <i class="material-symbols-outlined" style="font-size: 8em; line-height: 1" aria-hidden="true">fingerprint</i>
+        <h2>Suleiman Mubarak</h2>
+        <span>Software engineer</span>
+        <div class="row">
+          <a id="email" href="mailto:suleimananwarmubarak@gmail.com"><u>suleimananwarmubarak<wbr>@gmail.com</u></a>
+          <button class="copy button" type="button" aria-label="Copy email"><i class="material-symbols-outlined" aria-hidden="true">content_copy</i></button>
+        </div>
+        <div class="row">
+          <a class="button row" href="https://www.linkedin.com/in/suleiman-mubarak-b801b9298/" target="_blank" rel="noopener">
+            <svg width="1.4em" height="1.4em" fill="currentColor" style="display: block" aria-hidden="true"><use href="#linkedin" /></svg>
+            LinkedIn
+          </a>
+          <a class="button row" href="https://github.com/Suleiman010" target="_blank" rel="noopener">
+            <svg width="1.4em" height="1.4em" fill="currentColor" style="display: block" aria-hidden="true"><use href="#github" /></svg>
+            GitHub
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <div class="row">
+      <button class="back" type="button"><strong><i class="material-symbols-outlined" aria-hidden="true">arrow_back</i> Back</strong></button>
+      <button class="next" type="button" style="margin-left: auto"><strong>Next <i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></strong></button>
     </div>
 
-    <button class="cover folder" type="button">
+    <button class="cover paper fill folder" type="button">
       <small><i class="material-symbols-outlined" aria-hidden="true">lock</i> CONFIDENTIAL</small>
       <strong>SULEIMAN MUBARAK</strong>
       <span>Software engineer</span>
@@ -313,12 +337,12 @@
           <stop offset="0.88" stop-color="var(--red)" />
           <stop offset="0.9" stop-color="#5e1d1b" />
         </radialGradient>
-        <g fill="url(#wax)" style="--side:-1">
+        <g fill="url(#wax)" style="--off: translate(-50px, 30px) rotate(-30deg)">
           <path d="M-999 0H0" stroke="var(--red)" stroke-width="3" />
           <path d="M6 -54.7 L-6 -19 L5 11 L-4 54.9 A55 55 0 1 1 6 -54.7Z" />
           <text x="-19" y="9" font-size="30" font-weight="bold" style="fill:#cfaaa4">S</text>
         </g>
-        <g fill="url(#wax)" style="--side:1">
+        <g fill="url(#wax)" style="--off: translate(50px, 30px) rotate(30deg)">
           <path d="M0 0H999" stroke="var(--red)" stroke-width="3" />
           <path d="M6 -54.7 L-6 -19 L5 11 L-4 54.9 A55 55 0 0 0 6 -54.7Z" />
           <text x="1" y="9" font-size="30" font-weight="bold" style="fill:#cfaaa4">M</text>

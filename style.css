@@ -4,323 +4,79 @@
 	padding: 0;
 }
 body {
-	--red: #8e2f2c; /* strings, pins, stamp, seal, airmail, business card */
-	--paper: #d8d4c9; /* aged white */
+	--red: #8e2f2c;
+	--paper: #d8d4c9;
 	display: grid;
-	grid-template: 1fr 20vh / 100%; /* wall, desk */
+	grid-template: 80vh 20vh / 100%; /* wall, desk */
 	height: 100dvh;
 	background: #33383a;
-	color: #222;
+	color: #fff;
 	font-family: "Courier New", Courier, monospace;
 	line-height: 1.4;
 	contain: paint; /* the swinging cover must not make the page scroll */
+	-webkit-tap-highlight-color: transparent; /* no blue flash on tap */
 }
-:is(a, button) {
+a,
+button {
 	border: 0;
 	background: none;
 	color: inherit;
 	font: inherit;
 	text-decoration: none;
-	-webkit-tap-highlight-color: transparent; /* no blue flash on tap */
 }
-
-/* ---------- Shared ---------- */
-:is(
-	main,
-	nav,
-	div,
-	section,
-	article,
-	li,
-	.card,
-	.pile,
-	.business,
-	.cover,
-	.window
-) {
-	display: grid;
-}
-:is(.desk, .turns) {
-	display: flex;
-	justify-content: space-between;
-}
-:is(.board, .case, .paper, .pile > *, .row, .jobs li, .timeline a) {
-	position: relative;
-}
-:is(.strings, .backdrop, .cover) {
-	position: absolute;
-	inset: 0;
-}
-:is(.pile > *, .page) {
-	grid-area: 1 / 1; /* on top of each other */
-}
-:is(.board, .case, .card, .paper, .logo, .pile > .folder) {
-	box-shadow: 0 3px 9px #0006;
-}
-:is(h1, small, .hint) {
+h1,
+small {
 	font-size: 0.82em;
 	letter-spacing: 0.15em;
 	opacity: 0.75;
+}
+h2,
+.cover strong {
+	font-size: clamp(20px, 4vw, 34px);
 }
 .material-symbols-outlined {
 	font-size: 1.4em;
 	line-height: 0; /* icons must not push the text lines apart */
 	vertical-align: middle;
 }
-
-/* One animation for everything: --from is where it starts, --i is its turn */
-:is(.card, .strings *, .file, .paper, :is(:target, .current) .stamp) {
-	animation: enter 0.5s calc(var(--i, 0) * 0.1s)
-		cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+svg[viewBox] {
+	filter: drop-shadow(0 3px 4px #0008); /* drawings, not icons */
 }
 @keyframes enter {
 	from {
 		opacity: 0;
-		transform: var(--from, none);
-		stroke-dashoffset: 1; /* strings draw themselves */
+		transform: var(--from);
+		stroke-dashoffset: 1; /* the strings draw themselves */
 	}
 }
-:is(.card, .pile, .seal g) {
+
+/*  Paper: the base of the board, the cards, the files and the cover  */
+.paper {
+	display: grid;
+	position: relative;
+	align-content: start;
+	padding: 0.8em 0.6em;
+	background: var(--paper);
+	box-shadow: 0 3px 9px #0006;
+	color: #222;
+	rotate: var(--r);
 	transition: 0.3s;
 }
-
-/* The pins on the jobs and on the phone timeline. The border next to them is the string */
-:is(.jobs li, .timeline a)::before {
-	content: "";
+.fill {
 	position: absolute;
-	inset: var(--at); /* where the pin sits */
-	width: 12px;
-	height: 12px;
-	border: 2px solid var(--red);
-	border-radius: 50%;
-	background: var(--pin, var(--paper));
+	inset: 0;
 }
-[aria-current="true"] {
-	--pin: var(--red);
-	font-weight: bold;
-}
-
-/* ---------- Wall ---------- */
-main {
-	place-content: center;
-	justify-items: center;
-	gap: 12px;
-	color: #fff;
-}
-.board {
-	box-sizing: content-box; /* 16:10 without the frame, so the pins fit */
-	width: 56em;
-	aspect-ratio: 16 / 10;
-	border: 10px solid #37302a;
-	background: #83776a;
-	color: #222;
-	font-size: min(1.1vw, 2.28vh - 3.4px); /* as big as the wall allows */
-}
-.card {
-	--from: translateY(-40%);
-	position: absolute;
-	inset: var(--y) auto auto var(--x); /* top and left */
-	width: 28%;
-	padding: 0.8em 0.6em;
-	rotate: var(--r);
-	transform-origin: top; /* swings from the pin */
-}
-:is(.card, .pile:has(a)):is(:hover, :focus-visible) {
-	rotate: 0deg;
+.paper:is(a, :has(> a.fill)):is(:hover, :focus-visible) {
+	rotate: 0deg; /* the ones you can click straighten up */
 	scale: 1.06;
 }
-.logo {
-	position: absolute;
-	inset: auto -1.4em -1.2em auto; /* a sticker on the bottom right corner */
-	width: 3.5em;
-	height: 3.2em;
-	padding: 0.25em;
-	background: #fff;
-	filter: grayscale(0.5) brightness(0.85);
-	object-fit: cover;
-	object-position: left; /* only the seal of the Üsküdar logo, its text is white */
-}
-
-/* ---------- Clock and window ---------- */
-.clock {
-	position: absolute;
-	inset: 7vh auto auto 5.5vw; /* top left */
-	width: 8vw;
-	fill: #222;
-	font: bold 11px Georgia;
-	text-anchor: middle;
-	filter: drop-shadow(0 3px 4px #0008);
-}
-
-/* main.js adds the sky and weather classes */
-.window {
-	--sky: #83929b;
-	--sun: #d6c48f;
-	--clouds: #a9b4b8;
-	--far: #6f7e86;
-	--near: #38434a;
-	--panes: #2a3339;
-	position: absolute;
-	inset: 7vh 3.5vw auto auto; /* top right */
-	width: 12vw;
-	justify-items: center;
-	gap: 0.9rem;
-}
-.window svg {
-	width: 100%;
-	filter: drop-shadow(0 3px 4px #0008);
-}
-.window.dusk {
-	--sky: #55647a;
-	--sun: #c4a898;
-	--clouds: #67748a;
-	--far: #434f63;
-	--near: #1f2631;
-	--panes: #171d26;
-	--lights: #c2a257;
-}
-.window.night {
-	--sky: #1c262f;
-	--sun: var(--paper); /* the moon */
-	--clouds: #303d47;
-	--far: #151d24;
-	--near: #0b0f12;
-	--panes: #161d23;
-	--lights: #c2a257;
-}
-.dusk .sun {
-	translate: 0 17px; /* low, behind the roofs */
-}
-.plaque {
-	padding: 0.4rem 0.6rem;
-	border: 5px solid #51473d; /* the same wood as the window and the clock */
-	background: var(--paper);
-	box-shadow:
-		inset 0 0 0 2px #2b2520,
-		0 3px 4px #0008;
-	color: #222;
-	font-size: 0.85rem;
-	font-weight: bold;
-	text-align: center;
-	white-space: nowrap;
-}
-.drops {
-	stroke-dasharray: 7 13; /* rain: 7 long, then a gap of 13 */
-	animation: fall 0.5s linear infinite;
-}
-.snow .drops {
-	stroke-width: 3;
-	stroke-linecap: round;
-	stroke-dasharray: 0 20; /* snow: only dots, and slower */
-	animation-duration: 4s;
-}
-@keyframes fall {
-	to {
-		stroke-dashoffset: -20;
-	}
-}
-:is(.clear .clouds, .rain .sun, .snow .sun, .clear .drops, .cloudy .drops) {
-	display: none;
-}
-
-/* ---------- Desk ---------- */
-.desk {
-	align-items: flex-end;
-	padding: 0 2vw 6vh;
-	border-top: 10px solid #51473d;
-	background: #3c342d;
-}
-.clutter {
-	flex: 1; /* the space between the two piles */
-	height: 17vh;
-	margin-bottom: -5vh;
-}
-.clutter g {
-	filter: drop-shadow(0 2px 2px #0005);
-}
-.pile {
-	width: 14vw;
-	font-size: 1vw;
-	transform: perspective(60vw) rotateX(30deg); /* lies on the desk */
-	transform-origin: bottom;
-}
-.pile > :not(.tape) {
-	aspect-ratio: 5 / 3;
-	rotate: var(--r, 0deg);
-}
-.pile .folder {
-	padding: 0.4em 0.8em;
-}
-.tape {
-	align-self: center;
-	padding: 0.7em;
-	background:
-		linear-gradient(#b39a45, #b39a45) center / 100% 60% no-repeat,
-		repeating-linear-gradient(-45deg, #222 0 0.6em, #b39a45 0 1.2em);
-	font-weight: bold;
-	text-align: center;
-	box-shadow: 0 1px 3px #0006;
-	transform: skewY(-8deg); /* slanted, but the ends stay on the folder edges */
-}
-
-/* ---------- Open file ---------- */
-.paper {
-	--from: scale(0.3) rotate(-12deg);
-	align-content: start;
-	gap: 1lh;
-	width: min(620px, 100%);
-	margin: auto;
-	padding: 32px 28px 48px;
-	font-size: min(16px, 4vw);
-}
-:is(h2, .cover strong) {
-	font-size: clamp(20px, 4vw, 34px);
-}
-.close {
-	position: absolute;
-	inset: 0 16px auto auto; /* top right */
-	padding: 10px;
-}
-.stamp {
-	--from: scale(3);
-	--i: 8;
-	justify-self: end;
-	padding: 4px 12px;
-	border: 3px solid;
-	color: var(--red);
-	font-size: 22px;
-	rotate: -12deg;
-}
-.jobs li {
-	--at: 2px auto auto -9px;
-	margin-left: 8px;
-	padding: 0 0 1lh 24px;
-	border-left: 2px solid var(--red);
-}
-.row {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-}
-.button {
-	padding: 10px;
-	border: 2px solid;
-}
-.paper .tape {
-	margin: 1lh -28px; /* from edge to edge */
-	font-size: 1.3em;
-}
-
-/* ---------- Paper styles: for a .card, a .paper, a .pile or the .cover ---------- */
 .folder {
 	background: #c2b69a;
 }
 .folder::before {
 	content: ""; /* the tab */
 	position: absolute;
-	bottom: calc(100% - 1px);
-	width: 35%;
-	height: 1.2em;
+	inset: -1.2em 65% calc(100% - 1px) 0;
 	border-radius: 8px 8px 0 0;
 	background: inherit;
 }
@@ -332,16 +88,9 @@ main {
 	text-align: center;
 }
 .airmail {
+	--stripes: -45deg, var(--red) 0 12px, #0000 0 20px, #456 0 32px, #0000 0 40px;
 	border: 8px solid;
-	border-image: repeating-linear-gradient(
-			-45deg,
-			var(--red) 0 12px,
-			var(--paper) 0 20px,
-			#47566a 0 32px,
-			var(--paper) 0 40px
-		)
-		8;
-	background: var(--paper);
+	border-image: repeating-linear-gradient(var(--stripes)) 8;
 }
 .sticky {
 	border-top: 0.6em solid #a5946a; /* glue strip */
@@ -358,94 +107,175 @@ main {
 			content-box border-box;
 	line-height: 1.6em; /* the text sits on the blue lines */
 }
-
-/* ---------- Business card: on the desk and as the contact .paper ---------- */
 .business {
-	grid-template-columns: 32% 1fr; /* red side, details */
-	align-content: stretch;
-	gap: 0;
-	overflow: clip; /* round corners for the red side too */
-	aspect-ratio: 5 / 3;
-	padding: 0;
+	grid-template-columns: 25% 1fr; /* red side, text */
+	justify-items: start;
+	gap: 0.5em 11%;
 	border-radius: 5px;
-	background: var(--paper);
+	background: linear-gradient(90deg, var(--red) 32%, var(--paper) 0);
 	font-family: Georgia, serif;
 }
-.pile .business {
-	box-shadow:
-		0 2px #a59f92,
-		0 4px var(--paper),
-		0 6px #a59f92,
-		0 9px 12px #0008; /* a thick stack of cards */
-}
-.side {
-	display: grid;
-	place-items: center;
-	background: var(--red);
+.business > i {
+	grid-row: span 4; /* next to all the text */
+	place-self: center;
 	color: var(--paper);
-	font-size: 4em;
-	line-height: 1.2;
 }
-.details {
-	align-content: center;
-	justify-items: start;
-	gap: 0.5em;
-	padding: 0 1em;
-}
-.paper .side {
-	font-size: 8em;
-}
-.details > strong {
+.business > strong {
 	font-size: 1.35em;
 	line-height: 1.1;
 }
-.details small {
-	font-family: Arial, sans-serif;
-	letter-spacing: 0;
+
+/*  Wall  */
+.wall {
+	display: grid;
+	place-content: center;
+	justify-items: center;
+	gap: 12px;
 }
-.paper .details {
-	gap: 1em;
-	padding: 0 1.5em;
+.board {
+	width: 58em;
+	aspect-ratio: 16 / 10;
+	border: 10px solid #37302a;
+	background: #83776a;
+	font-size: min(1.1vw, 2.28vh - 3.4px); /* as big as the wall allows */
 }
-.pile .row {
-	font-size: 1.15em;
+.board > .paper {
+	--from: translateY(-40%);
+	position: absolute;
+	width: 28%;
+	transform-origin: top; /* swings from the pin */
 }
-.details .row > :hover {
-	color: var(--red);
+.board [style] {
+	animation: enter 0.5s calc(var(--i) * 0.1s) ease-out backwards;
+}
+svg.logo {
+	position: absolute;
+	inset: auto -1.4em -1.2em auto; /* a sticker on the bottom right corner */
+	filter: grayscale(0.5) brightness(0.85) drop-shadow(0 3px 4px #0008);
+}
+.clock {
+	position: absolute;
+	inset: 7vh auto auto 5.5vw; /* top left */
+	width: 8vw;
 }
 
-/* ---------- Desktop only: a file pops up when its #id is in the URL ---------- */
+/*  Window: main.js adds the sky and weather classes  */
+.window {
+	--sky: #83929b;
+	position: absolute;
+	inset: 7vh 3.5vw auto auto; /* top right */
+	width: 12vw;
+}
+.dusk {
+	--sky: #55647a;
+	--sunset: 17px; /* the sun is low, behind the roofs */
+}
+.night {
+	--sky: #1c262f;
+}
+.day .lights,
+.clear .clouds,
+:is(.rain, .snow) .sun {
+	display: none;
+}
+.rain .drops {
+	stroke-dasharray: 7 13; /* 7 long, then a gap of 13 */
+	animation: fall 0.5s linear infinite;
+}
+.snow .drops {
+	stroke-width: 3;
+	stroke-linecap: round; /* dots */
+	animation: fall 4s linear infinite;
+}
+@keyframes fall {
+	to {
+		stroke-dashoffset: -20;
+	}
+}
+
+/*  Desk  */
+.desk {
+	display: grid;
+	grid-template: 100% / 14vw 1fr 14vw;
+	align-items: end;
+	padding: 0 2vw 6vh;
+	border-top: 10px solid #51473d;
+	background: #3c342d;
+}
+.pile {
+	aspect-ratio: 5 / 3;
+	font-size: 1vw;
+	transform: perspective(60vw) rotateX(30deg); /* lies on the desk */
+	transform-origin: bottom;
+}
+
+/*  Files  */
+.file > .paper {
+	--from: scale(0.3) rotate(-12deg);
+	row-gap: 1lh;
+	width: min(620px, 100%);
+	margin: 0 auto 16px;
+	padding: 32px 28px 48px;
+	font-size: min(16px, 4vw);
+	animation: enter 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.close {
+	position: absolute;
+	inset: 0 16px auto auto; /* top right */
+	padding: 10px;
+	color: var(--close);
+}
+.row {
+	display: flex;
+	position: relative; /* above the link that fills the card */
+	align-items: center;
+	gap: 8px;
+}
+.business .row > :hover {
+	color: var(--red);
+}
+.button {
+	padding: 10px;
+	border: 2px solid;
+}
+:target .stamp {
+	--from: scale(3); /* slams down when its file is open */
+	animation: enter 0.5s 0.8s backwards;
+}
+[aria-current="true"] {
+	--pin: var(--red);
+	font-weight: bold;
+}
+
+/*  Desktop: a file pops up when its #id is in the URL  */
 @media (min-width: 901px) {
-	:is(.cover, .timeline, .turns, .file:not(:target)) {
+	.case > :not(.page),
+	.file:not(:target) {
 		display: none;
 	}
 	.file {
 		position: fixed;
 		inset: 0;
+		align-content: center;
 		background: #000b;
+		animation: enter 0.5s;
 	}
 }
 
-/* ---------- Phones only: a sealed case file with pages that flip ---------- */
+/*  Phones: a sealed case file with pages that flip  */
 @media (max-width: 900px) {
-	:is(
-		.clock,
-		.window,
-		.board,
-		.hint,
-		.desk,
-		.backdrop,
-		.page > .file + .file .close
-	) {
+	.wall > :not(h1),
+	.desk,
+	.file > .fill,
+	.page > .file + .file .close {
 		display: none;
 	}
 	body {
-		grid-template-rows: auto minmax(0, 1fr); /* title, case */
-		padding: 16px 12px 12px;
+		grid-template-rows: 50px minmax(0, 1fr); /* title, case */
 	}
 	.case {
-		grid-template: auto minmax(0, 1fr) auto / 100%; /* timeline, pages, buttons */
-		margin-top: 32px;
+		grid-template: auto minmax(0, 1fr) auto / 100%; /* timeline, page, buttons */
+		margin: 16px 12px 12px;
 		padding: 12px 0;
 		background: #968b79;
 	}
@@ -453,71 +283,58 @@ main {
 		visibility: hidden;
 		transition: 1s;
 	}
-
-	/* The cover swings open after its seal breaks */
 	.cover {
 		z-index: 99;
 		align-content: center;
 		gap: 12px;
+		padding: 0;
 		transform-origin: left;
 		transition: 1s cubic-bezier(0.9, 0, 0.8, 1); /* slow start: the seal goes first */
 	}
 	.open .seal g {
 		opacity: 0;
-		translate: calc(var(--side) * 50px) 30px;
-		rotate: calc(var(--side) * 30deg);
+		transform: var(--off);
+		transition: 0.3s;
 	}
-
-	/* All pages lie on one pile, JS marks the .current one and the .turned ones */
+	.timeline {
+		display: grid;
+		grid: auto / auto-flow 1fr; /* one column per page */
+		background: linear-gradient(var(--red) 0 0) 0 7px / 100% 2px no-repeat;
+		font-size: min(13px, 2.6vw);
+		text-align: center;
+	}
 	.page {
-		align-content: start;
-		gap: 16px;
-		padding: 24px 16px 16px;
+		grid-area: 2 / 1; /* all pages lie on one pile */
+		padding: 24px 16px 0;
 		scroll-padding: 24px;
 		overflow-y: auto;
 		touch-action: pan-y pinch-zoom;
 		transform-origin: left;
 		transition: 0.5s;
 	}
-	.page:not(.current, .turned) {
-		opacity: 0; /* pages below the open one fade, so they never pop in or out */
+	.page:not(.current) {
+		visibility: hidden;
+		opacity: 0;
 	}
-	.file.page .paper {
-		min-height: 55dvh; /* a paper alone on its page is taller */
-	}
-	.paper.business {
-		grid-template: auto 1fr / 100%; /* red side on top */
-		gap: 16px;
-		aspect-ratio: auto;
-		padding-bottom: 16px;
-	}
-	.business .close {
-		color: var(--paper);
-	}
-	:is(.open .cover, .turned) {
+	.page.turned,
+	.open > .cover {
+		visibility: hidden;
+		opacity: 1;
 		transform: perspective(1200px) rotateY(-95deg);
 	}
-	:is(.open .cover, .page:not(.current)) {
-		visibility: hidden;
+	.page > .paper {
+		min-height: 55dvh; /* a paper alone on its page is taller */
 	}
-
-	/* Timeline: a pin for each page */
-	.timeline {
-		grid: auto / auto-flow 1fr; /* one column per page */
-		padding-top: 8px;
-		font-size: min(13px, 2.6vw);
-		text-align: center;
+	.page > .business {
+		--close: var(--paper);
+		grid-template-columns: 1fr; /* red on top */
+		padding: 16px 28px;
+		background: linear-gradient(var(--red) 9.4em, var(--paper) 0);
 	}
-	.timeline a {
-		--at: -9px auto auto calc(50% - 8px);
-		padding-top: 14px;
-		border-top: 2px solid var(--red);
-	}
-	.turns button {
+	.case > .row > button {
 		padding: 10px 20px;
-		font-weight: bold;
 	}
-	.turns :disabled {
+	:disabled {
 		opacity: 0.3;
 	}
 }
