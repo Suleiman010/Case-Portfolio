@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suleiman Mubarak | Software Engineer</title>
+  <meta name="description" content="Suleiman Mubarak, software engineer based in Istanbul.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- THE WALL -->
+  <main>
+    <h1 class="title">CASE FILE: SULEIMAN MUBARAK</h1>
+
+    <div class="board">
+
+      <!-- Cards: --x / --y = position, --r = tilt, --i = order they drop in -->
+      <a class="card" href="#file-profile" style="--x:36%; --y:8%; --r:-1deg; --i:1">
+        <span class="photo">SM</span>
+        <small>PROFILE</small>
+        <strong>Suleiman Mubarak</strong>
+        <span>Software engineer</span>
+      </a>
+      <a class="card" href="#file-education" style="--x:5%; --y:14%; --r:-3deg; --i:2">
+        <small>EDUCATION</small>
+        <strong>Software Engineering</strong>
+        <span>Üsküdar University</span>
+      </a>
+      <a class="card" href="#file-location" style="--x:67%; --y:14%; --r:3deg; --i:3">
+        <small>LOCATION</small>
+        <strong>Istanbul</strong>
+        <span>Where I am based</span>
+      </a>
+      <a class="card" href="#file-intern" style="--x:5%; --y:64%; --r:2deg; --i:4">
+        <small>FIRST JOB</small>
+        <strong>Intern at Logicfarm</strong>
+        <span>Started May 1, 2025</span>
+      </a>
+      <a class="card" href="#file-job" style="--x:67%; --y:64%; --r:-2deg; --i:5">
+        <small>CURRENT JOB</small>
+        <strong>Full time at Logicfarm</strong>
+        <span>September 2025 to now</span>
+      </a>
+
+      <!-- Strings + pins. The SVG is 160 x 100 units, the same shape as the board (16:10).
+           A pin sits at: x = card left % × 1.6 + 22.4,  y = card top % -->
+      <svg class="strings" viewBox="0 0 160 100" aria-hidden="true">
+        <path pathLength="1" style="--i:1" d="M80 8 Q55 13 30.4 14" />
+        <path pathLength="1" style="--i:2" d="M80 8 Q105 13 129.6 14" />
+        <path pathLength="1" style="--i:3" d="M80 8 Q55 42 30.4 64" />
+        <path pathLength="1" style="--i:4" d="M80 8 Q105 42 129.6 64" />
+        <path pathLength="1" style="--i:5" d="M30.4 64 Q80 67 129.6 64" />
+
+        <circle style="--i:1" cx="80"    cy="8"  r="1.2" />
+        <circle style="--i:2" cx="30.4"  cy="14" r="1.2" />
+        <circle style="--i:3" cx="129.6" cy="14" r="1.2" />
+        <circle style="--i:4" cx="30.4"  cy="64" r="1.2" />
+        <circle style="--i:5" cx="129.6" cy="64" r="1.2" />
+      </svg>
+    </div>
+
+    <p class="hint">Click anything to open it</p>
+  </main>
+
+
+  <!-- THE DESK: fax = contact, typewriter = projects -->
+  <nav class="desk">
+    <a class="device" href="#file-contact">
+      <span class="sheet"><strong>Contact</strong>My email</span>
+      <img src="fax.svg" alt="">
+    </a>
+    <a class="device" href="#file-projects">
+      <span class="sheet"><strong>Projects</strong>In progress</span>
+      <img src="typewriter.svg" alt="">
+    </a>
+  </nav>
+
+
+  <!-- THE FILES: each opens when its #id is in the URL -->
+
+  <section class="file" id="file-profile">
+    <a class="backdrop" href="#" aria-label="Close"></a>
+    <article class="paper">
+      <a class="close" href="#" aria-label="Close">✕</a>
+      <p class="kicker">PROFILE</p>
+      <h2>SULEIMAN MUBARAK</h2>
+      <p>Software engineer based in Istanbul.</p>
+      <p>Working full time at Logicfarm.</p>
+      <p>Software Engineering graduate of Üsküdar University.</p>
+      <span class="stamp">IDENTIFIED</span>
+    </article>
+  </section>
+
+  <section class="file" id="file-education">
+    <a class="backdrop" href="#" aria-label="Close"></a>
+    <article class="paper">
+      <a class="close" href="#" aria-label="Close">✕</a>
+      <p class="kicker">ÜSKÜDAR UNIVERSITY</p>
+      <h2>SOFTWARE ENGINEERING</h2>
+      <p>I graduated as a software engineer from Üsküdar University in Istanbul.</p>
+      <span class="stamp">GRADUATED</span>
+    </article>
+  </section>
+
+  <section class="file" id="file-location">
+    <a class="backdrop" href="#" aria-label="Close"></a>
+    <article class="paper">
+      <a class="close" href="#" aria-label="Close">✕</a>
+      <p class="kicker">LOCATION</p>
+      <h2>ISTANBUL</h2>
+      <p>I am based in Istanbul, Türkiye.</p>
+      <span class="stamp">LOCATED</span>
+    </article>
+  </section>
+
+  <section class="file" id="file-intern">
+    <a class="backdrop" href="#" aria-label="Close"></a>
+    <article class="paper">
+      <a class="close" href="#" aria-label="Close">✕</a>
+      <p class="kicker">MAY 2025 TO SEPTEMBER 2025</p>
+      <h2>INTERN AT LOGICFARM</h2>
+      <p>I joined Logicfarm as an intern on May 1, 2025.</p>
+      <p>In September 2025 it became a full-time job.</p>
+      <span class="stamp">HIRED</span>
+    </article>
+  </section>
+
+  <section class="file" id="file-job">
+    <a class="backdrop" href="#" aria-label="Close"></a>
+    <article class="paper">
+      <a class="close" href="#" aria-label="Close">✕</a>
+      <p class="kicker">SEPTEMBER 2025 TO NOW</p>
+      <h2>FULL TIME AT LOGICFARM</h2>
+      <p>I have been a full-time software engineer at Logicfarm since September 2025.</p>
+      <span class="stamp">ACTIVE</span>
+    </article>
+  </section>
+
+  <section class="file" id="file-contact">
+    <a class="backdrop" href="#" aria-label="Close"></a>
+    <article class="paper">
+      <a class="close" href="#" aria-label="Close">✕</a>
+      <p class="kicker">INCOMING FAX</p>
+      <h2>CONTACT ME</h2>
+      <p><a id="email" href="mailto:suleimanmubarak@gmail.com">suleimanmubarak@gmail.com</a></p>
+      <button id="copy" type="button">Copy email</button>
+    </article>
+  </section>
+
+  <section class="file" id="file-projects">
+    <a class="backdrop" href="#" aria-label="Close"></a>
+    <article class="paper">
+      <a class="close" href="#" aria-label="Close">✕</a>
+      <p class="kicker">PROJECTS</p>
+      <h2>STILL BEING WRITTEN</h2>
+      <p>My projects will be on this page soon.</p>
+      <span class="stamp">IN PROGRESS</span>
+    </article>
+  </section>
+
+  <script>
+    const copy = document.getElementById("copy");
+    const email = document.getElementById("email");
+
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(email.textContent);
+        copy.textContent = "Copied!";
+      } catch {
+        // The browser blocked copying: select the email so it can be copied by hand
+        getSelection().selectAllChildren(email);
+        copy.textContent = "Press Ctrl/Cmd + C";
+      }
+      setTimeout(() => (copy.textContent = "Copy email"), 2000);
+    };
+  </script>
+
+</body>
+</html>

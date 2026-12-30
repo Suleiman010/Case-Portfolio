@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120">
+  <ellipse cx="120" cy="114" rx="116" ry="5" opacity="0.3" />
+  <!-- body -->
+  <path d="M34 8H206L230 46H10Z" fill="#c9bfa9" />
+  <rect x="6" y="42" width="228" height="70" rx="8" fill="#e4dcc9" />
+  <rect x="6" y="98" width="228" height="14" rx="7" fill="#c9bfa9" />
+  <!-- handset -->
+  <rect x="24" y="24" width="24" height="76" rx="10" fill="#444" />
+  <rect x="17" y="18" width="38" height="24" rx="9" fill="#333" />
+  <rect x="17" y="80" width="38" height="24" rx="9" fill="#333" />
+  <!-- screen + light -->
+  <rect x="72" y="54" width="72" height="20" rx="3" fill="#3d4a3a" />
+  <text x="79" y="68" fill="#b9d68f" font-family="Courier New, monospace" font-size="11">READY</text>
+  <circle cx="77" cy="87" r="4" fill="#c62828" />
+  <rect x="90" y="83" width="54" height="8" rx="4" fill="#a99f8a" />
+  <!-- number keys: each dash is one key -->
+  <path d="M168 57H210M168 71H210M168 85H210" stroke="#555" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 20" />
+</svg>

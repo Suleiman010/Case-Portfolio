@@ -1,0 +1,330 @@
+/* Portfolio room: board on the wall, fax + typewriter on the desk */
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	display: grid;
+	grid-template-rows: 1fr 20vh; /* wall, desk */
+	background: radial-gradient(circle at 50% 30%, #66736a, #2c3330);
+	color: #222;
+	font-family: "Courier New", Courier, monospace;
+}
+
+main {
+	display: grid;
+	gap: 12px;
+	place-content: center;
+	justify-items: center;
+	padding: 16px;
+}
+
+.title,
+.hint {
+	margin: 0;
+	color: #ddd;
+	letter-spacing: 0.2em;
+	font-size: 14px;
+}
+.hint {
+	color: #bbb;
+	font-size: 12px;
+}
+
+/* ---------- Board ---------- */
+
+.board {
+	position: relative;
+	--w: min(64vw, (80vh - 100px) * 1.6); /* as big as the wall allows */
+	width: var(--w);
+	aspect-ratio: 16 / 10;
+	background: #b98d5e;
+	border: 10px solid #5c3d22;
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+	font-size: calc(var(--w) / 56);
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+	position: absolute;
+	left: var(--x);
+	top: var(--y);
+	width: 28%;
+	padding: 0.8em;
+	background: #fff;
+	color: inherit;
+	text-decoration: none;
+	transform: rotate(var(--r));
+	transform-origin: 50% 0; /* swings from the pin */
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+	transition:
+		transform 0.2s,
+		box-shadow 0.2s;
+	animation: drop 0.5s calc(var(--i) * 0.08s) backwards;
+}
+
+.card:hover,
+.card:focus-visible {
+	z-index: 1;
+	transform: rotate(0deg) scale(1.06);
+	box-shadow: 0 10px 18px rgba(0, 0, 0, 0.35);
+	outline: none;
+}
+
+.card .photo {
+	display: grid;
+	place-items: center;
+	aspect-ratio: 16 / 10;
+	margin-bottom: 0.25em;
+	background: #bbb;
+	color: #fff;
+	font-size: 2.5em;
+}
+.card strong {
+	display: block;
+	margin: 0.3em 0;
+}
+.card small {
+	color: #777;
+	letter-spacing: 0.1em;
+}
+
+@keyframes drop {
+	from {
+		opacity: 0;
+		transform: translateY(-40%) rotate(var(--r));
+	}
+}
+
+/* ---------- Strings + pins ---------- */
+
+.strings {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 2;
+	pointer-events: none;
+}
+
+.strings path {
+	fill: none;
+	stroke: #c62828;
+	stroke-width: 0.35;
+	stroke-dasharray: 1;
+	stroke-dashoffset: 1; /* hidden until drawn */
+	animation: draw 0.8s ease-out forwards;
+	animation-delay: calc(0.8s + var(--i) * 0.12s);
+}
+
+.strings circle {
+	fill: #c62828;
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: pop 0.3s backwards;
+	animation-delay: calc(0.4s + var(--i) * 0.08s);
+}
+
+@keyframes draw {
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+@keyframes pop {
+	from {
+		transform: scale(0);
+	}
+	70% {
+		transform: scale(1.5);
+	}
+}
+
+/* ---------- Desk: fax + typewriter ---------- */
+
+.desk {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end; /* devices are taller than the desk, so they stand on it */
+	padding: 0 2vw 6vh;
+	background: #6b4526;
+	border-top: 10px solid #8a5c35;
+}
+
+.device {
+	width: 15vw;
+	color: inherit;
+	text-decoration: none;
+	font-size: 1vw;
+}
+.device img {
+	position: relative; /* in front of the sheet */
+	display: block;
+	width: 100%;
+}
+
+.sheet {
+	display: block;
+	width: 64%;
+	margin: 0 auto -10%;
+	padding: 1em 0.8em 4em;
+	background: #fff;
+	transition: transform 0.2s;
+}
+.sheet strong {
+	display: block;
+	font-size: 1.3em;
+}
+.device:hover .sheet,
+.device:focus-visible .sheet {
+	transform: translateY(-12%); /* paper slides out */
+}
+
+/* ---------- Files ---------- */
+
+.file {
+	position: fixed;
+	inset: 0;
+	z-index: 10;
+	display: none;
+	place-items: center;
+	padding: 16px;
+	background: rgba(0, 0, 0, 0.75);
+}
+.file:target {
+	display: grid;
+	animation: fade 0.3s;
+}
+
+.backdrop {
+	position: absolute;
+	inset: 0;
+}
+
+.paper {
+	position: relative;
+	width: min(620px, 100%);
+	padding: 32px 32px 80px; /* bottom space for the stamp */
+	background: #fff;
+	animation: paper-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.close {
+	position: absolute;
+	top: 10px;
+	right: 14px;
+	color: #222;
+	text-decoration: none;
+	font-size: 20px;
+}
+.kicker {
+	margin: 0 0 12px;
+	color: #888;
+	font-size: 13px;
+	letter-spacing: 0.2em;
+}
+
+@keyframes fade {
+	from {
+		opacity: 0;
+	}
+}
+@keyframes paper-in {
+	from {
+		opacity: 0;
+		transform: scale(0.3) rotate(-12deg);
+	}
+}
+
+.paper h2 {
+	margin: 0 0 20px;
+	font-size: clamp(20px, 4vw, 34px);
+}
+
+#email {
+	color: inherit;
+	font-weight: bold;
+}
+#copy {
+	padding: 8px 16px;
+	border: 2px solid #222;
+	background: none;
+	font: inherit;
+	cursor: pointer;
+}
+#copy:hover {
+	background: #222;
+	color: #fff;
+}
+
+/* Stamp styles */
+.stamp {
+	position: absolute;
+	bottom: 24px;
+	right: 32px;
+	padding: 4px 12px;
+	border: 3px solid #c62828;
+	color: #c62828;
+	font-size: 22px;
+	font-weight: bold;
+	letter-spacing: 0.1em;
+	opacity: 0;
+	animation: stamp 0.3s 0.6s forwards;
+}
+
+@keyframes stamp {
+	from {
+		opacity: 0;
+		transform: scale(3) rotate(-20deg);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1) rotate(-12deg);
+	}
+}
+
+/* Phones + tablets: cards in a simple grid, no strings */
+@media (max-width: 900px) {
+	main {
+		padding-bottom: 100px; /* room for the fax + typewriter paper */
+	}
+	.board {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 16px;
+		width: 100%;
+		aspect-ratio: auto;
+		padding: 16px;
+		font-size: 13px;
+	}
+	.card {
+		position: static;
+		width: auto;
+	}
+	.card:first-child {
+		grid-column: span 2;
+	}
+	.card .photo {
+		height: 180px;
+		aspect-ratio: auto;
+	}
+	.strings {
+		display: none;
+	}
+	.device {
+		width: min(40vw, 200px);
+		font-size: 12px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01s !important;
+		animation-delay: 0s !important;
+	}
+}
