@@ -4,11 +4,12 @@
 	padding: 0;
 }
 body {
-	--red: #c62828; /* stamps, airmail, timeline */
+	--red: #8e2f2c; /* strings, pins, stamp, seal, airmail, business card */
+	--paper: #d8d4c9; /* aged white */
 	display: grid;
 	grid-template: 1fr 20vh / 100%; /* wall, desk */
 	height: 100dvh;
-	background: #4a5550;
+	background: #33383a;
 	color: #222;
 	font-family: "Courier New", Courier, monospace;
 	line-height: 1.4;
@@ -80,7 +81,7 @@ body {
 	height: 12px;
 	border: 2px solid var(--red);
 	border-radius: 50%;
-	background: var(--pin, #fff);
+	background: var(--pin, var(--paper));
 }
 [aria-current="true"] {
 	--pin: var(--red);
@@ -98,8 +99,8 @@ main {
 	box-sizing: content-box; /* 16:10 without the frame, so the pins fit */
 	width: 56em;
 	aspect-ratio: 16 / 10;
-	border: 10px solid #5c3d22;
-	background: #b98d5e;
+	border: 10px solid #37302a;
+	background: #83776a;
 	color: #222;
 	font-size: min(1.1vw, 2.28vh - 3.4px); /* as big as the wall allows */
 }
@@ -123,6 +124,7 @@ main {
 	height: 3.2em;
 	padding: 0.25em;
 	background: #fff;
+	filter: grayscale(0.5) brightness(0.85);
 	object-fit: cover;
 	object-position: left; /* only the seal of the Üsküdar logo, its text is white */
 }
@@ -131,8 +133,8 @@ main {
 .desk {
 	align-items: flex-end;
 	padding: 0 2vw 6vh;
-	border-top: 10px solid #8a5c35;
-	background: #6b4526;
+	border-top: 10px solid #51473d;
+	background: #3c342d;
 }
 .pile {
 	width: 14vw;
@@ -149,8 +151,8 @@ main {
 	align-self: center;
 	padding: 0.7em;
 	background:
-		linear-gradient(#f5c518, #f5c518) center / 100% 60% no-repeat,
-		repeating-linear-gradient(-45deg, #222 0 0.6em, #f5c518 0 1.2em);
+		linear-gradient(#b39a45, #b39a45) center / 100% 60% no-repeat,
+		repeating-linear-gradient(-45deg, #222 0 0.6em, #b39a45 0 1.2em);
 	font-weight: bold;
 	text-align: center;
 	box-shadow: 0 1px 3px #0006;
@@ -207,7 +209,7 @@ main {
 
 /* ---------- Paper styles: for a .card, a .paper, a .pile or the .cover ---------- */
 .folder {
-	background: #ecd6a0;
+	background: #c2b69a;
 }
 .folder::before {
 	content: ""; /* the tab */
@@ -220,9 +222,9 @@ main {
 }
 .diploma {
 	align-content: center;
-	outline: 0.25em double #b08d3c;
+	outline: 0.25em double #85774f;
 	outline-offset: -0.5em;
-	background: #fbf3dc;
+	background: #d5cebb;
 	text-align: center;
 }
 .airmail {
@@ -230,25 +232,25 @@ main {
 	border-image: repeating-linear-gradient(
 			-45deg,
 			var(--red) 0 12px,
-			#fff 0 20px,
-			#2a5d9f 0 32px,
-			#fff 0 40px
+			var(--paper) 0 20px,
+			#47566a 0 32px,
+			var(--paper) 0 40px
 		)
 		8;
-	background: #fff;
+	background: var(--paper);
 }
 .sticky {
-	border-top: 0.6em solid #f5dc6a; /* glue strip */
-	background: #fdf0a0;
+	border-top: 0.6em solid #a5946a; /* glue strip */
+	background: #c8ba92;
 }
 .graph {
-	background: conic-gradient(from 90deg at 1px 1px, #fcfefc 90deg, #cfe3d6 0);
+	background: conic-gradient(from 90deg at 1px 1px, #d2d6d3 90deg, #b4beb9 0);
 	background-size: 1.2em 1.2em;
 }
 .lined {
 	background:
-		linear-gradient(90deg, #0000 0.4em, #e59a9a 0 0.5em, #0000 0),
-		linear-gradient(#fffdf4 1.4em, #b5cfe8 0 1.46em, #fffdf4 0) 0 0 / 100% 1.6em
+		linear-gradient(90deg, #0000 0.4em, #b08682 0 0.5em, #0000 0),
+		linear-gradient(#d6d4ca 1.4em, #a6b1bb 0 1.46em, #d6d4ca 0) 0 0 / 100% 1.6em
 			content-box border-box;
 	line-height: 1.6em; /* the text sits on the blue lines */
 }
@@ -262,21 +264,21 @@ main {
 	aspect-ratio: 5 / 3;
 	padding: 0;
 	border-radius: 5px;
-	background: #fbf7ee;
+	background: var(--paper);
 	font-family: Georgia, serif;
 }
 .pile .business {
 	box-shadow:
-		0 2px #d9d0bd,
-		0 4px #fbf7ee,
-		0 6px #d9d0bd,
+		0 2px #a59f92,
+		0 4px var(--paper),
+		0 6px #a59f92,
 		0 9px 12px #0008; /* a thick stack of cards */
 }
 .side {
 	display: grid;
 	place-items: center;
 	background: var(--red);
-	color: #fbf7ee;
+	color: var(--paper);
 	font-size: 4em;
 	line-height: 1.2;
 }
@@ -333,7 +335,7 @@ main {
 		grid-template: auto minmax(0, 1fr) auto / 100%; /* timeline, pages, buttons */
 		margin-top: 32px;
 		padding: 12px 0;
-		background: #c9a765;
+		background: #968b79;
 	}
 	.case:not(.open) > :not(.cover) {
 		visibility: hidden;
@@ -378,7 +380,7 @@ main {
 		padding-bottom: 16px;
 	}
 	.business .close {
-		color: #fbf7ee;
+		color: var(--paper);
 	}
 	:is(.open .cover, .turned) {
 		transform: perspective(1200px) rotateY(-95deg);

@@ -26,7 +26,7 @@
       <!-- Strings: one from the profile to every card, behind the cards so they don't cross the text.
            The SVG is 160 x 100 units, the same shape as the board (16:10) -->
       <svg class="strings" viewBox="0 0 160 100" aria-hidden="true">
-        <g fill="none" stroke="#c62828" stroke-width="0.35" stroke-dasharray="1">
+        <g fill="none" stroke="var(--red)" stroke-width="0.35" stroke-dasharray="1">
           <path pathLength="1" style="--i:8" d="M80 36 L30.4 12" />
           <path pathLength="1" style="--i:9" d="M80 36 L129.6 12" />
           <path pathLength="1" style="--i:10" d="M80 36 L30.4 62" />
@@ -69,7 +69,7 @@
       </a>
 
       <!-- Pins, in front of the cards: cx = card left % × 1.6 + 22.4,  cy = card top % -->
-      <svg class="strings" viewBox="0 0 160 100" fill="#c62828" pointer-events="none" aria-hidden="true">
+      <svg class="strings" viewBox="0 0 160 100" fill="var(--red)" pointer-events="none" aria-hidden="true">
         <circle style="--i:3" cx="80" cy="36" r="1.2" />
         <circle style="--i:4" cx="30.4" cy="12" r="1.2" />
         <circle style="--i:5" cx="129.6" cy="12" r="1.2" />
@@ -86,7 +86,7 @@
   <!-- THE DESK: business cards = contact, folders = projects -->
   <nav class="desk">
     <div class="pile">
-      <span class="business" style="--r:-6deg; background: #efe7d6"></span>
+      <span class="business" style="--r:-6deg; background: #bdb6a7"></span>
       <div class="business">
         <i class="material-symbols-outlined side" aria-hidden="true">fingerprint</i>
         <div class="details">
@@ -250,20 +250,20 @@
       <span>Software engineer</span>
       <svg class="seal" viewBox="-60 -60 120 150" width="100%" height="150" aria-hidden="true">
         <radialGradient id="wax" cx="0" cy="0" r="55" gradientUnits="userSpaceOnUse">
-          <stop offset="0.73" stop-color="#a51d1d" />
-          <stop offset="0.76" stop-color="#c62828" />
-          <stop offset="0.88" stop-color="#c62828" />
-          <stop offset="0.9" stop-color="#951818" />
+          <stop offset="0.73" stop-color="#702321" />
+          <stop offset="0.76" stop-color="var(--red)" />
+          <stop offset="0.88" stop-color="var(--red)" />
+          <stop offset="0.9" stop-color="#5e1d1b" />
         </radialGradient>
         <g fill="url(#wax)" style="--side:-1">
-          <path d="M-999 0H0" stroke="#c62828" stroke-width="3" />
+          <path d="M-999 0H0" stroke="var(--red)" stroke-width="3" />
           <path d="M6 -54.7 L-6 -19 L5 11 L-4 54.9 A55 55 0 1 1 6 -54.7Z" />
-          <text x="-19" y="9" font-size="30" font-weight="bold" style="fill:#f0b5b0">S</text>
+          <text x="-19" y="9" font-size="30" font-weight="bold" style="fill:#cfaaa4">S</text>
         </g>
         <g fill="url(#wax)" style="--side:1">
-          <path d="M0 0H999" stroke="#c62828" stroke-width="3" />
+          <path d="M0 0H999" stroke="var(--red)" stroke-width="3" />
           <path d="M6 -54.7 L-6 -19 L5 11 L-4 54.9 A55 55 0 0 0 6 -54.7Z" />
-          <text x="1" y="9" font-size="30" font-weight="bold" style="fill:#f0b5b0">M</text>
+          <text x="1" y="9" font-size="30" font-weight="bold" style="fill:#cfaaa4">M</text>
         </g>
       </svg>
       <span>Tap to break the seal</span>
