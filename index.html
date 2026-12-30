@@ -11,13 +11,20 @@
 
   <!-- THE WALL -->
   <main>
-    <h1 class="title">CASE FILE: SULEIMAN MUBARAK</h1>
+    <h1>CASE FILE: SULEIMAN MUBARAK</h1>
 
     <div class="board">
 
+      <!-- The two long strings run behind the cards, so they don't cross the text -->
+      <svg class="strings" viewBox="0 0 160 100" aria-hidden="true">
+        <g fill="none" stroke="#c62828" stroke-width="0.35" stroke-dasharray="1">
+          <path pathLength="1" style="--i:10" d="M80 8 Q55 42 30.4 64" />
+          <path pathLength="1" style="--i:11" d="M80 8 Q105 42 129.6 64" />
+        </g>
+      </svg>
+
       <!-- Cards: --x / --y = position, --r = tilt, --i = order they drop in -->
       <a class="card folder" href="#file-profile" style="--x:36%; --y:8%; --r:-1deg; --i:1">
-        <span class="photo">SM</span>
         <small>PROFILE</small>
         <strong>Suleiman Mubarak</strong>
         <span>Software engineer</span>
@@ -45,18 +52,19 @@
 
       <!-- Strings + pins. The SVG is 160 x 100 units, the same shape as the board (16:10).
            A pin sits at: x = card left % × 1.6 + 22.4,  y = card top % -->
-      <svg class="strings" viewBox="0 0 160 100" aria-hidden="true">
-        <path pathLength="1" style="--i:1" d="M80 8 Q55 13 30.4 14" />
-        <path pathLength="1" style="--i:2" d="M80 8 Q105 13 129.6 14" />
-        <path pathLength="1" style="--i:3" d="M80 8 Q55 42 30.4 64" />
-        <path pathLength="1" style="--i:4" d="M80 8 Q105 42 129.6 64" />
-        <path pathLength="1" style="--i:5" d="M30.4 64 Q80 67 129.6 64" />
-
-        <circle style="--i:1" cx="80"    cy="8"  r="1.2" />
-        <circle style="--i:2" cx="30.4"  cy="14" r="1.2" />
-        <circle style="--i:3" cx="129.6" cy="14" r="1.2" />
-        <circle style="--i:4" cx="30.4"  cy="64" r="1.2" />
-        <circle style="--i:5" cx="129.6" cy="64" r="1.2" />
+      <svg class="strings" viewBox="0 0 160 100" pointer-events="none" aria-hidden="true">
+        <g fill="none" stroke="#c62828" stroke-width="0.35" stroke-dasharray="1">
+          <path pathLength="1" style="--i:8" d="M80 8 Q55 10 30.4 14" />
+          <path pathLength="1" style="--i:9" d="M80 8 Q105 10 129.6 14" />
+          <path pathLength="1" style="--i:12" d="M30.4 64 Q80 67 129.6 64" />
+        </g>
+        <g fill="#c62828">
+          <circle style="--i:4" cx="80"    cy="8"  r="1.2" />
+          <circle style="--i:5" cx="30.4"  cy="14" r="1.2" />
+          <circle style="--i:6" cx="129.6" cy="14" r="1.2" />
+          <circle style="--i:7" cx="30.4"  cy="64" r="1.2" />
+          <circle style="--i:8" cx="129.6" cy="64" r="1.2" />
+        </g>
       </svg>
     </div>
 
@@ -79,16 +87,8 @@
 
   <!-- THE FILES
        Desktop: each one pops up when its #id is in the URL.
-       Phones: they are the pages of one sealed case file (cover, timeline, pages). -->
+       Phones: they are the pages of one sealed case file (timeline, pages, buttons, cover). -->
   <div class="case">
-
-    <button class="cover folder" type="button">
-      <span class="kicker">CONFIDENTIAL</span>
-      <strong>SULEIMAN MUBARAK</strong>
-      <span>Software engineer</span>
-      <span class="seal"></span>
-      <span>Tap to break the seal</span>
-    </button>
 
     <nav class="timeline" aria-label="Case file pages">
       <a href="#file-profile">Profile</a>
@@ -106,12 +106,12 @@
         <a class="backdrop" href="#" aria-label="Close"></a>
         <article class="paper folder">
           <a class="close" href="#" aria-label="Close">✕</a>
-          <p class="kicker">PROFILE</p>
+          <small>PROFILE</small>
           <h2>SULEIMAN MUBARAK</h2>
           <p>Software engineer based in Istanbul.</p>
           <p>Working full time at Logicfarm.</p>
           <p>Software Engineering graduate of Üsküdar University.</p>
-          <span class="stamp">IDENTIFIED</span>
+          <strong class="stamp">IDENTIFIED</strong>
         </article>
       </section>
 
@@ -119,10 +119,10 @@
         <a class="backdrop" href="#" aria-label="Close"></a>
         <article class="paper airmail">
           <a class="close" href="#" aria-label="Close">✕</a>
-          <p class="kicker">LOCATION</p>
+          <small>LOCATION</small>
           <h2>ISTANBUL</h2>
           <p>I am based in Istanbul, Türkiye.</p>
-          <span class="stamp">LOCATED</span>
+          <strong class="stamp">LOCATED</strong>
         </article>
       </section>
 
@@ -130,10 +130,10 @@
         <a class="backdrop" href="#" aria-label="Close"></a>
         <article class="paper diploma">
           <a class="close" href="#" aria-label="Close">✕</a>
-          <p class="kicker">ÜSKÜDAR UNIVERSITY</p>
+          <small>ÜSKÜDAR UNIVERSITY</small>
           <h2>SOFTWARE ENGINEERING</h2>
           <p>I graduated as a software engineer from Üsküdar University in Istanbul.</p>
-          <span class="stamp">GRADUATED</span>
+          <strong class="stamp">GRADUATED</strong>
         </article>
       </section>
 
@@ -141,11 +141,11 @@
         <a class="backdrop" href="#" aria-label="Close"></a>
         <article class="paper lined">
           <a class="close" href="#" aria-label="Close">✕</a>
-          <p class="kicker">MAY 2025 TO SEPTEMBER 2025</p>
+          <small>MAY 2025 TO SEPTEMBER 2025</small>
           <h2>INTERN AT LOGICFARM</h2>
           <p>I joined Logicfarm as an intern on May 1, 2025.</p>
           <p>In September 2025 it became a full-time job.</p>
-          <span class="stamp">HIRED</span>
+          <strong class="stamp">HIRED</strong>
         </article>
       </section>
 
@@ -153,10 +153,10 @@
         <a class="backdrop" href="#" aria-label="Close"></a>
         <article class="paper graph">
           <a class="close" href="#" aria-label="Close">✕</a>
-          <p class="kicker">SEPTEMBER 2025 TO NOW</p>
+          <small>SEPTEMBER 2025 TO NOW</small>
           <h2>FULL TIME AT LOGICFARM</h2>
           <p>I have been a full-time software engineer at Logicfarm since September 2025.</p>
-          <span class="stamp">ACTIVE</span>
+          <strong class="stamp">ACTIVE</strong>
         </article>
       </section>
 
@@ -164,10 +164,10 @@
         <a class="backdrop" href="#" aria-label="Close"></a>
         <article class="paper aged">
           <a class="close" href="#" aria-label="Close">✕</a>
-          <p class="kicker">PROJECTS</p>
+          <small>PROJECTS</small>
           <h2>STILL BEING WRITTEN</h2>
           <p>My projects will be on this page soon.</p>
-          <span class="stamp">IN PROGRESS</span>
+          <strong class="stamp">IN PROGRESS</strong>
         </article>
       </section>
 
@@ -175,10 +175,10 @@
         <a class="backdrop" href="#" aria-label="Close"></a>
         <article class="paper fax">
           <a class="close" href="#" aria-label="Close">✕</a>
-          <p class="kicker">INCOMING FAX</p>
+          <small>INCOMING FAX</small>
           <h2>CONTACT ME</h2>
-          <p><a id="email" href="mailto:suleimanmubarak@gmail.com">suleimanmubarak@gmail.com</a></p>
-          <button id="copy" type="button">Copy email</button>
+          <p><a id="email" href="mailto:suleimananwarmubarak@gmail.com"><strong><u>suleimananwarmubarak<wbr>@gmail.com</u></strong></a></p>
+          <p><button id="copy" type="button">Copy email</button></p>
         </article>
       </section>
 
@@ -188,6 +188,32 @@
       <button class="back" type="button">&larr; Back</button>
       <button class="next" type="button">Next &rarr;</button>
     </div>
+
+    <button class="cover folder" type="button">
+      <small>CONFIDENTIAL</small>
+      <strong>SULEIMAN MUBARAK</strong>
+      <span>Software engineer</span>
+      <!-- Wax seal: two halves on a red string, --side = where each half falls -->
+      <svg class="seal" viewBox="-60 -60 120 150" width="100%" height="150" aria-hidden="true">
+        <radialGradient id="wax" cx="0" cy="0" r="55" gradientUnits="userSpaceOnUse">
+          <stop offset="0.73" stop-color="#a51d1d" />
+          <stop offset="0.76" stop-color="#c62828" />
+          <stop offset="0.88" stop-color="#c62828" />
+          <stop offset="0.9" stop-color="#951818" />
+        </radialGradient>
+        <g fill="url(#wax)" style="--side:-1">
+          <path d="M-999 0H0" stroke="#c62828" stroke-width="3" />
+          <path d="M6 -54.7 L-6 -19 L5 11 L-4 54.9 A55 55 0 1 1 6 -54.7Z" />
+          <text x="-19" y="9" font-size="30" font-weight="bold" style="fill:#f0b5b0">S</text>
+        </g>
+        <g fill="url(#wax)" style="--side:1">
+          <path d="M0 0H999" stroke="#c62828" stroke-width="3" />
+          <path d="M6 -54.7 L-6 -19 L5 11 L-4 54.9 A55 55 0 0 0 6 -54.7Z" />
+          <text x="1" y="9" font-size="30" font-weight="bold" style="fill:#f0b5b0">M</text>
+        </g>
+      </svg>
+      <span>Tap to break the seal</span>
+    </button>
 
   </div>
 
@@ -228,13 +254,16 @@
     function turn(step) {
       if (files[page + step]) location.hash = files[page + step].id;
     }
-    showPage();
+    files.forEach((file, i) => (file.style.zIndex = 20 - i)); // first page on top
     addEventListener("hashchange", showPage);
     back.onclick = () => turn(-1);
     next.onclick = () => turn(1);
 
     // Break the seal, or close the file again with the X
-    document.querySelector(".cover").onclick = () => caseFile.classList.add("open");
+    document.querySelector(".cover").onclick = () => {
+      caseFile.classList.add("open");
+      showPage();
+    };
     document.querySelectorAll(".close").forEach((x) => {
       x.onclick = () => caseFile.classList.remove("open");
     });

@@ -1,613 +1,296 @@
-/* Portfolio room: board on the wall, fax + typewriter on the desk */
+/* Portfolio room: an evidence board on the wall, a fax and a typewriter on the desk */
 
+/* ---------- Shared ---------- */
 * {
 	box-sizing: border-box;
-}
-
-body {
 	margin: 0;
-	min-height: 100vh;
+	padding: 0;
+}
+body {
+	--red: #c62828; /* stamps, airmail, timeline */
 	display: grid;
-	grid-template-rows: 1fr 20vh; /* wall, desk */
+	grid-template: 1fr 20vh / 100%; /* wall, desk */
+	height: 100dvh;
 	background: radial-gradient(circle at 50% 30%, #66736a, #2c3330);
 	color: #222;
 	font-family: "Courier New", Courier, monospace;
+	line-height: 1.4;
+	contain: paint; /* the swinging cover must not make the page scroll */
 }
-
-main {
-	display: grid;
-	gap: 12px;
-	place-content: center;
-	justify-items: center;
-	padding: 16px;
+img {
+	max-width: 100%;
 }
-
-.title,
-.hint {
-	margin: 0;
-	color: #ddd;
-	letter-spacing: 0.2em;
-	font-size: 14px;
-}
-.hint {
-	color: #bbb;
-	font-size: 12px;
-}
-
-/* ---------- Board ---------- */
-
-.board {
-	position: relative;
-	--w: min(64vw, (80vh - 100px) * 1.6); /* as big as the wall allows */
-	width: var(--w);
-	aspect-ratio: 16 / 10;
-	background: #b98d5e;
-	border: 10px solid #5c3d22;
-	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-	font-size: calc(var(--w) / 56);
-}
-
-/* ---------- Cards ---------- */
-
-.card {
-	position: absolute;
-	left: var(--x);
-	top: var(--y);
-	width: 28%;
-	padding: 0.8em;
-	background: #fff;
+:is(a, button) {
+	border: 0;
+	background: none;
 	color: inherit;
+	font: inherit;
 	text-decoration: none;
-	transform: rotate(var(--r));
-	transform-origin: 50% 0; /* swings from the pin */
-	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-	transition:
-		transform 0.2s,
-		box-shadow 0.2s;
-	animation: drop 0.5s calc(var(--i) * 0.08s) backwards;
 }
-
-.card:hover,
-.card:focus-visible {
-	z-index: 1;
-	transform: rotate(0deg) scale(1.06);
-	box-shadow: 0 10px 18px rgba(0, 0, 0, 0.35);
-	outline: none;
+:is(h1, small, .hint) {
+	font-size: 0.82em;
+	letter-spacing: 0.15em;
+	opacity: 0.75;
 }
-
-.card .photo {
+:is(main, .card, .sheet, .case, .pages, .file, .paper, .cover, .timeline) {
 	display: grid;
-	place-items: center;
-	aspect-ratio: 16 / 10;
-	margin-bottom: 0.25em;
-	background: #bbb;
-	color: #fff;
-	font-size: 2.5em;
 }
-.card strong {
-	display: block;
-	margin: 0.3em 0;
-}
-.card small {
-	color: #5a5a5a;
-	letter-spacing: 0.1em;
-}
-
-@keyframes drop {
-	from {
-		opacity: 0;
-		transform: translateY(-40%) rotate(var(--r));
-	}
-}
-
-/* ---------- Strings + pins ---------- */
-
-.strings {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	z-index: 2;
-	pointer-events: none;
-}
-
-.strings path {
-	fill: none;
-	stroke: #c62828;
-	stroke-width: 0.35;
-	stroke-dasharray: 1;
-	stroke-dashoffset: 1; /* hidden until drawn */
-	animation: draw 0.8s ease-out forwards;
-	animation-delay: calc(0.8s + var(--i) * 0.12s);
-}
-
-.strings circle {
-	fill: #c62828;
-	transform-box: fill-box;
-	transform-origin: center;
-	animation: pop 0.3s backwards;
-	animation-delay: calc(0.4s + var(--i) * 0.08s);
-}
-
-@keyframes draw {
-	to {
-		stroke-dashoffset: 0;
-	}
-}
-@keyframes pop {
-	from {
-		transform: scale(0);
-	}
-	70% {
-		transform: scale(1.5);
-	}
-}
-
-/* ---------- Desk: fax + typewriter ---------- */
-
-.desk {
+:is(.desk, .turns) {
 	display: flex;
 	justify-content: space-between;
-	align-items: flex-end; /* devices are taller than the desk, so they stand on it */
-	padding: 0 2vw 6vh;
-	background: #6b4526;
-	border-top: 10px solid #8a5c35;
 }
-
-.device {
-	width: 15vw;
-	color: inherit;
-	text-decoration: none;
-	font-size: 1vw;
+:is(.board, .card, .paper, .case) {
+	box-shadow: 0 4px 12px #0006;
 }
-.device img {
-	position: relative; /* in front of the sheet */
-	display: block;
-	width: 100%;
-}
-
-.sheet {
-	display: block;
-	width: 64%;
-	margin: 0 auto -10%;
-	padding: 1em 0.8em 4em;
-	background: #fff;
-	transition: transform 0.2s;
-}
-.sheet strong {
-	display: block;
-	font-size: 1.3em;
-}
-.device:hover .sheet,
-.device:focus-visible .sheet {
-	transform: translateY(-12%); /* paper slides out */
-}
-
-/* ---------- Files ---------- */
-
-.file {
-	position: fixed;
-	inset: 0;
-	z-index: 10;
-	display: none;
-	place-items: center;
-	padding: 16px;
-	background: rgba(0, 0, 0, 0.75);
-}
-.file:target {
-	display: grid;
-	animation: fade 0.3s;
-}
-
-.backdrop {
-	position: absolute;
-	inset: 0;
-}
-
-.paper {
+:is(.board, .paper, .case, img) {
 	position: relative;
-	width: min(620px, 100%);
-	padding: 32px 32px 80px; /* bottom space for the stamp */
-	background: #fff;
-	animation: paper-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
-
-.close {
+:is(.strings, .backdrop, .cover) {
 	position: absolute;
-	top: 10px;
-	right: 14px;
-	color: #222;
-	text-decoration: none;
-	font-size: 20px;
-}
-.kicker {
-	margin: 0 0 12px;
-	color: #5a5a5a;
-	font-size: 13px;
-	letter-spacing: 0.2em;
+	inset: 0;
 }
 
-@keyframes fade {
+/* One animation for everything: --from is where it starts, --i is its turn */
+:is(.card, .strings *, .file, .paper, :target .stamp) {
+	animation: enter 0.5s calc(var(--i, 0) * 0.1s) cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+}
+@keyframes enter {
 	from {
 		opacity: 0;
+		transform: var(--from, none);
+		stroke-dashoffset: 1; /* strings draw themselves */
 	}
 }
-@keyframes paper-in {
-	from {
-		opacity: 0;
-		transform: scale(0.3) rotate(-12deg);
-	}
+:is(.card, .sheet, .seal g) {
+	transition: 0.3s;
 }
 
-.paper h2 {
-	margin: 0 0 20px;
-	font-size: clamp(20px, 4vw, 34px);
-}
-
-#email {
-	color: inherit;
-	font-weight: bold;
-}
-#copy {
-	padding: 8px 16px;
-	border: 2px solid #222;
-	background: none;
-	font: inherit;
-	cursor: pointer;
-}
-#copy:hover {
-	background: #222;
+/* ---------- Wall ---------- */
+main {
+	place-content: center;
+	justify-items: center;
+	gap: 12px;
 	color: #fff;
 }
-
-/* Stamp styles */
-.stamp {
+.board {
+	box-sizing: content-box; /* 16:10 without the frame, so the pins fit */
+	width: 56em;
+	aspect-ratio: 16 / 10;
+	border: 10px solid #5c3d22;
+	background: #b98d5e;
+	color: #222;
+	font-size: min(62vw / 56, (80vh - 120px) / 35); /* as big as the wall allows */
+}
+.card {
+	--from: translateY(-40%);
 	position: absolute;
-	bottom: 24px;
-	right: 32px;
+	top: var(--y);
+	left: var(--x);
+	width: 28%;
+	padding: 0.8em;
+	rotate: var(--r);
+	transform-origin: top; /* swings from the pin */
+}
+.card:is(:hover, :focus-visible) {
+	rotate: 0deg;
+	scale: 1.06;
+}
+
+/* ---------- Desk ---------- */
+.desk {
+	align-items: flex-end; /* the machines are taller than the desk, so they stand on it */
+	padding: 0 2vw 6vh;
+	background: linear-gradient(#8a5c35 10px, #6b4526 0);
+}
+.device {
+	width: 15vw;
+	font-size: 1vw;
+}
+.sheet {
+	margin: 0 18% -10%;
+	padding: 1em 1.4em 4em;
+}
+.sheet strong {
+	font-size: 1.3em;
+}
+.device:is(:hover, :focus-visible) .sheet {
+	translate: 0 -12%; /* slides out of the machine */
+}
+
+/* ---------- Open file ---------- */
+.paper {
+	--from: scale(0.3) rotate(-12deg);
+	align-content: start;
+	gap: 1lh;
+	width: min(620px, 100%);
+	padding: 32px 28px 116px; /* room for the stamp */
+	font-size: min(16px, 4vw);
+}
+:is(h2, .cover strong) {
+	font-size: clamp(20px, 4vw, 34px);
+}
+.close {
+	position: absolute;
+	inset: 0 16px auto auto; /* top right */
+	padding: 10px;
+}
+.stamp {
+	--from: scale(3);
+	--i: 8;
+	position: absolute;
+	inset: auto 32px 40px auto; /* bottom right */
 	padding: 4px 12px;
-	border: 3px solid #c62828;
-	color: #c62828;
+	border: 3px solid;
+	color: var(--red);
 	font-size: 22px;
-	font-weight: bold;
-	letter-spacing: 0.1em;
-	opacity: 0;
-	animation: stamp 0.3s 0.6s forwards;
+	rotate: -12deg;
+}
+#copy {
+	padding: 10px 16px;
+	border: 2px solid;
 }
 
-@keyframes stamp {
-	from {
-		opacity: 0;
-		transform: scale(3) rotate(-20deg);
-	}
-	to {
-		opacity: 1;
-		transform: scale(1) rotate(-12deg);
-	}
-}
-
-/* ---------- Paper styles: work on a .card, a .sheet or a .paper ---------- */
-
-/* Folder with a tab */
+/* ---------- Paper styles: for a .card, a .sheet, a .paper or the .cover ---------- */
 .folder {
 	background: #ecd6a0;
 }
 .folder::before {
-	content: "";
+	content: ""; /* the tab */
 	position: absolute;
-	bottom: 100%;
-	left: 0;
+	bottom: calc(100% - 1px);
 	width: 35%;
 	height: 1.2em;
+	border-radius: 8px 8px 0 0;
 	background: inherit;
-	border-radius: 0.5em 0.5em 0 0;
 }
-
-/* Certificate with a gold frame */
 .diploma {
-	background: #fbf3dc;
 	outline: 0.25em double #b08d3c;
 	outline-offset: -0.5em;
+	background: #fbf3dc;
 	text-align: center;
 }
-
-/* Airmail letter */
 .airmail {
 	border: 8px solid;
-	border-image: repeating-linear-gradient(-45deg, #c62828 0 12px, #fff 0 20px, #2a5d9f 0 32px, #fff 0 40px) 8;
+	border-image: repeating-linear-gradient(-45deg, var(--red) 0 12px, #fff 0 20px, #2a5d9f 0 32px, #fff 0 40px) 8;
+	background: #fff;
 }
-
-/* Notebook page: every text row is 1.6em, same as the blue lines */
 .lined {
-	line-height: 1.6em;
 	background:
-		linear-gradient(#e59a9a, #e59a9a) -0.5em 0 / 1px 100% repeat-y content-box border-box,
-		linear-gradient(transparent 1.4em, #b5cfe8 0 1.46em, transparent 0) 0 0 / 100% 1.6em content-box border-box,
-		#fffdf4;
+		linear-gradient(90deg, #0000 8px, #e59a9a 0 9px, #0000 0),
+		linear-gradient(#fffdf4 1.4em, #b5cfe8 0 1.46em, #fffdf4 0) 0 0 / 100% 1.6em content-box border-box;
+	line-height: 1.6em; /* same as the blue lines */
 }
-.lined strong {
-	margin: 0;
-}
-.lined h2,
-.lined p {
-	margin: 0 0 1lh;
-}
-
-/* Graph paper */
 .graph {
-	background:
-		linear-gradient(#cfe3d6 1px, transparent 0) 0 0 / 1.2em 1.2em,
-		linear-gradient(90deg, #cfe3d6 1px, transparent 0) 0 0 / 1.2em 1.2em,
-		#fcfefc;
+	background: conic-gradient(from 90deg at 1px 1px, #fcfefc 90deg, #cfe3d6 0) 0 0 / 1.2em 1.2em;
 }
-
-/* Printer paper: holes on both sides, green stripes */
 .fax {
 	background:
-		radial-gradient(circle at 0.7em 50%, #444 0.22em, transparent 0.26em) 0 0 / 100% 1.6em,
-		radial-gradient(circle at calc(100% - 0.7em) 50%, #444 0.22em, transparent 0.26em) 0 0 / 100% 1.6em,
+		radial-gradient(circle at 0.7em, #444 0.22em, #0000 0.26em) 0 0 / calc(100% - 1.4em) 1.6em,
 		repeating-linear-gradient(#fff 0 1.6em, #e4f1e4 0 3.2em);
 }
-.sheet.fax {
-	padding-inline: 1.4em;
-}
-.fax .close {
-	right: 30px; /* clear of the holes */
-}
-
-/* Old typing paper with a torn bottom */
 .aged {
 	background: radial-gradient(#faf0d6, #e8d3a2);
-	clip-path: polygon(0 0, 100% 0, 100% 96%, 93% 99%, 85% 96%, 78% 98%, 70% 95%, 61% 99%, 52% 97%, 44% 100%, 35% 96%, 27% 98%, 18% 95%, 9% 99%, 0 96%);
+	clip-path: polygon(0 0, 100% 0, 100% 96%, 85% 99%, 70% 95%, 61% 99%, 52% 97%, 44% 100%, 27% 96%, 9% 99%, 0 96%);
 }
 
-/* keep the stamp above the torn edge */
-.paper.aged {
-	padding-bottom: 96px;
-}
-.aged .stamp {
-	bottom: 40px;
-}
-
-/* ---------- Case file: phones + small tablets only ---------- */
-
-.cover,
-.turns,
-.timeline {
-	display: none;
-}
-
-@media (max-width: 900px) {
-	/* No room here, just the title and the case file */
-	.board,
-	.hint,
-	.desk,
-	.backdrop {
+/* ---------- Desktop only: a file pops up when its #id is in the URL ---------- */
+@media (min-width: 901px) {
+	:is(.cover, .timeline, .turns, .file:not(:target)) {
 		display: none;
 	}
-	html {
-		overflow: hidden;
+	.file {
+		position: fixed;
+		inset: 0;
+		place-items: center;
+		background: #000b;
+	}
+}
+
+/* ---------- Phones only: a sealed case file with pages that flip ---------- */
+@media (max-width: 900px) {
+	:is(.board, .hint, .desk, .backdrop) {
+		display: none;
 	}
 	body {
-		height: 100dvh;
-		min-height: 0;
-		grid-template-rows: auto 1fr;
-		overflow: clip; /* the swinging cover must not make the page scroll */
-	}
-	main {
-		padding: 16px 16px 32px;
+		grid-template-rows: auto minmax(0, 1fr); /* title, case */
+		padding: 16px 12px 12px;
 	}
 	.case {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		min-width: 0;
-		min-height: 0;
-		margin: 0 12px 12px;
+		grid-template: auto minmax(0, 1fr) auto / 100%; /* timeline, pages, buttons */
+		margin-top: 32px;
+		padding: 12px 0;
 		background: #c9a765;
-		box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+	}
+	.case:not(.open) > :not(.cover) {
+		visibility: hidden;
+		transition: 1s;
 	}
 
-	/* Cover: swings open like a folder */
+	/* The cover swings open after its seal breaks */
 	.cover {
-		position: absolute;
-		inset: 0;
-		z-index: 1;
-		display: grid;
-		place-content: center;
-		justify-items: center;
+		z-index: 99;
+		align-content: center;
 		gap: 12px;
-		border: 0;
-		color: inherit;
-		font: inherit;
 		transform-origin: left;
-		transition: transform 0.7s ease-out;
+		transition: 1s cubic-bezier(0.9, 0, 0.8, 1); /* slow start: the seal goes first */
 	}
-	.cover strong {
-		font-size: 24px;
-	}
-	.open .cover {
-		transform: perspective(1200px) rotateY(-95deg);
-		visibility: hidden;
-		transition:
-			transform 0.7s 0.35s ease-in,
-			visibility 0s 1.05s;
-	}
-
-	/* Everything inside is hidden while the file is closed */
-	.case:not(.open) :is(.file, .turns, .timeline) {
-		visibility: hidden;
-		transition: visibility 0s 0.7s;
-	}
-
-	/* Wax seal: two halves on a red string */
-	.seal {
-		position: relative;
-		width: calc(100vw - 24px);
-		height: 110px;
-		margin: 24px 0;
-		background: linear-gradient(#c62828, #c62828) center / 100% 3px no-repeat;
-		transition: background-size 0.3s 0.6s;
-	}
-	.seal::before,
-	.seal::after {
-		content: "SM";
-		position: absolute;
-		left: calc(50% - 55px);
-		width: 110px;
-		border-radius: 50%;
-		background: radial-gradient(circle, #a51d1d 52%, #c62828 54% 62%, #951818 64%);
-		color: #f0b5b0;
-		font-size: 30px;
-		font-weight: bold;
-		line-height: 110px;
-		transition: 0.3s 0.6s;
-	}
-	.seal::before {
-		clip-path: polygon(0 0, 56% 0, 44% 35%, 55% 60%, 46% 100%, 0 100%);
-	}
-	.seal::after {
-		clip-path: polygon(100% 0, 56% 0, 44% 35%, 55% 60%, 46% 100%, 100% 100%);
-	}
-	.open .seal {
-		background-size: 0 3px;
-		transition-delay: 0s;
-	}
-	.open .seal::before {
-		transform: translate(-50px, 30px) rotate(-30deg);
+	.open .seal g {
 		opacity: 0;
-		transition-delay: 0s;
-	}
-	.open .seal::after {
-		transform: translate(50px, 30px) rotate(30deg);
-		opacity: 0;
-		transition-delay: 0s;
+		translate: calc(var(--side) * 50px) 30px;
+		rotate: calc(var(--side) * 30deg);
 	}
 
-	/* Pages: a stack. Turned pages flip over the left edge, like paper */
-	.pages {
-		flex: 1;
-		min-height: 0;
-		display: grid;
-		perspective: 1200px;
-		touch-action: pan-y pinch-zoom;
-	}
-	.file,
-	.file:target {
-		position: relative;
-		z-index: 0;
-		display: grid;
+	/* All pages lie on one pile, JS marks the .current one and the .turned ones */
+	.file {
 		grid-area: 1 / 1;
-		padding: 28px 20px 12px 14px;
+		justify-items: center;
+		padding: 20px 20px 10px 14px;
 		overflow-y: auto;
-		background: none;
-		animation: none;
-		visibility: hidden;
+		touch-action: pan-y pinch-zoom;
 		transform-origin: left;
-		backface-visibility: hidden;
-		transition:
-			transform 0.5s,
-			visibility 0s 0.5s;
-	}
-	.file.current {
-		z-index: 1;
-		visibility: visible;
-		transition: transform 0.5s;
-	}
-	.file.turned {
-		z-index: 2;
-		transform: rotateY(-95deg);
+		transition: 0.5s;
 	}
 	.paper {
-		margin: auto;
-		min-height: 100%;
-		padding-inline: 24px;
-		box-shadow: /* the pages underneath */
-			3px 3px 0 #f4ecd8,
-			4px 4px 0 #a8905c,
-			7px 7px 0 #f4ecd8,
-			8px 8px 0 #a8905c;
-		animation: none;
+		box-shadow:
+			3px 3px #eee,
+			4px 4px #0004,
+			7px 7px #eee,
+			8px 8px #0004; /* the pages below */
 	}
-	.close {
-		top: 0;
-		right: 4px;
-		padding: 10px;
+	:is(.open .cover, .turned) {
+		transform: perspective(1200px) rotateY(-95deg);
 	}
-	.stamp {
-		animation: none;
-	}
-	.open .current .stamp {
-		animation: stamp 0.3s 0.6s forwards; /* lands again on every page you turn to */
-	}
-	.turned .stamp {
-		opacity: 1;
-		transform: rotate(-12deg);
-	}
-	#email {
-		font-size: min(16px, 4vw);
-	}
-
-	.open .current:first-child .stamp {
-		animation-delay: 1.2s; /* after the cover is open */
-	}
-
-	.turns {
-		display: flex;
-		justify-content: space-between;
-		padding: 4px 14px;
-	}
-	.turns button {
-		padding: 10px;
-		border: 0;
-		background: none;
-		color: inherit;
-		font: inherit;
-		font-weight: bold;
-	}
-	.turns button:disabled {
-		opacity: 0.3;
+	:is(.open .cover, .file:not(.current)) {
+		visibility: hidden;
 	}
 
 	/* Timeline: a red string with a pin for each page */
 	.timeline {
-		display: flex;
-		padding: 14px 0 0;
-		background: linear-gradient(#c62828, #c62828) center 21px / 86% 2px no-repeat;
-	}
-	.timeline a {
-		flex: 1;
-		color: inherit;
+		grid-template-columns: repeat(7, 1fr);
+		background: linear-gradient(var(--red), var(--red)) center 9px / 86% 2px no-repeat;
 		font-size: min(14px, 2.5vw);
 		text-align: center;
-		text-decoration: none;
 	}
-	.timeline a::before {
-		content: "";
-		display: block;
-		width: 16px;
-		height: 16px;
-		margin: 0 auto 8px;
-		border: 2px solid #c62828;
-		border-radius: 50%;
-		background: #fff;
-		transition: transform 0.2s;
+	.timeline a {
+		padding-top: 24px;
+		background: radial-gradient(circle at 50% 10px, var(--pin, #fff) 6px, var(--red) 7px 8px, #0000 9px);
 	}
 	.timeline [aria-current="true"] {
+		--pin: var(--red);
 		font-weight: bold;
 	}
-	.timeline [aria-current="true"]::before {
-		background: #c62828;
-		transform: scale(1.3);
+	.turns button {
+		padding: 10px 20px;
+		font-weight: bold;
+	}
+	.turns :disabled {
+		opacity: 0.3;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	*,
-	*::before,
-	*::after {
-		animation-duration: 0.01s !important;
-		animation-delay: 0s !important;
+	* {
+		animation: none !important;
 		transition: none !important;
 	}
 }
