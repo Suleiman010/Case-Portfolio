@@ -85,19 +85,27 @@
 
   <!-- THE DESK: business cards = contact, folders = projects -->
   <nav class="desk">
-    <a class="pile" href="#file-contact" aria-label="Contact Suleiman Mubarak">
-      <span class="business" style="--r:-7deg; background: var(--red)"></span>
-      <span class="business" style="--r:5deg"></span>
-      <span class="business">
-        <strong>Suleiman Mubarak</strong>
-        <small>Software engineer</small>
-        <span class="row">
-          <i class="material-symbols-outlined" aria-hidden="true">mail</i>
-          <svg width="1.4em" height="1.4em" fill="currentColor" style="display: block" aria-hidden="true"><use href="#linkedin" /></svg>
-          <svg width="1.4em" height="1.4em" fill="currentColor" style="display: block" aria-hidden="true"><use href="#github" /></svg>
-        </span>
-      </span>
-    </a>
+    <div class="pile">
+      <span class="business" style="--r:-6deg; background: #efe7d6"></span>
+      <div class="business">
+        <i class="material-symbols-outlined side" aria-hidden="true">fingerprint</i>
+        <div class="details">
+          <strong>Suleiman<br>Mubarak</strong>
+          <small>Software engineer</small>
+          <!-- Fills the whole card: a click next to the icons opens the contact file -->
+          <a class="backdrop" href="#file-contact" aria-label="Contact Suleiman Mubarak"></a>
+          <div class="row">
+            <button class="copy" type="button" aria-label="Copy email"><i class="material-symbols-outlined" aria-hidden="true">mail</i></button>
+            <a href="https://www.linkedin.com/in/suleiman-mubarak-b801b9298/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+              <svg width="1.4em" height="1.4em" fill="currentColor" style="display: block" aria-hidden="true"><use href="#linkedin" /></svg>
+            </a>
+            <a href="https://github.com/Suleiman010" target="_blank" rel="noopener" aria-label="GitHub profile">
+              <svg width="1.4em" height="1.4em" fill="currentColor" style="display: block" aria-hidden="true"><use href="#github" /></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
     <a class="pile" href="#file-projects">
       <span class="folder" style="--r:-6deg"></span>
       <span class="folder" style="--r:4deg"></span>
@@ -206,19 +214,25 @@
         <a class="backdrop" href="#" aria-label="Close"></a>
         <article class="paper business">
           <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
-          <h2>CONTACT</h2>
-          <p class="row">
-            <a id="email" href="mailto:suleimananwarmubarak@gmail.com"><strong><u>suleimananwarmubarak<wbr>@gmail.com</u></strong></a>
-            <button class="button" id="copy" type="button" aria-label="Copy email"><i class="material-symbols-outlined" aria-hidden="true">content_copy</i></button>
-          </p>
-          <p class="row">
-            <a class="button" href="https://www.linkedin.com/in/suleiman-mubarak-b801b9298/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
-              <svg width="1.4em" height="1.4em" fill="currentColor" style="display: block" aria-hidden="true"><use href="#linkedin" /></svg>
-            </a>
-            <a class="button" href="https://github.com/Suleiman010" target="_blank" rel="noopener" aria-label="GitHub profile">
-              <svg width="1.4em" height="1.4em" fill="currentColor" style="display: block" aria-hidden="true"><use href="#github" /></svg>
-            </a>
-          </p>
+          <i class="material-symbols-outlined side" aria-hidden="true">fingerprint</i>
+          <div class="details">
+            <h2>Suleiman Mubarak</h2>
+            <small>Software engineer</small>
+            <div class="row">
+              <a id="email" href="mailto:suleimananwarmubarak@gmail.com"><u>suleimananwarmubarak<wbr>@gmail.com</u></a>
+              <button class="copy button" type="button" aria-label="Copy email"><i class="material-symbols-outlined" aria-hidden="true">content_copy</i></button>
+            </div>
+            <div class="row">
+              <a class="button row" href="https://www.linkedin.com/in/suleiman-mubarak-b801b9298/" target="_blank" rel="noopener">
+                <svg width="1.4em" height="1.4em" fill="currentColor" style="display: block" aria-hidden="true"><use href="#linkedin" /></svg>
+                LinkedIn
+              </a>
+              <a class="button row" href="https://github.com/Suleiman010" target="_blank" rel="noopener">
+                <svg width="1.4em" height="1.4em" fill="currentColor" style="display: block" aria-hidden="true"><use href="#github" /></svg>
+                GitHub
+              </a>
+            </div>
+          </div>
         </article>
       </section>
 

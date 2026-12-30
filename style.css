@@ -31,7 +31,7 @@ body {
 	display: flex;
 	justify-content: space-between;
 }
-:is(.board, .case, .paper, .pile > *, .jobs li, .timeline a) {
+:is(.board, .case, .paper, .pile > *, .row, .jobs li, .timeline a) {
 	position: relative;
 }
 :is(.strings, .backdrop, .cover) {
@@ -41,7 +41,7 @@ body {
 :is(.pile > *, .page) {
 	grid-area: 1 / 1; /* on top of each other */
 }
-:is(.board, .case, .card, .paper, .logo, .pile > :not(.tape)) {
+:is(.board, .case, .card, .paper, .logo, .pile > .folder) {
 	box-shadow: 0 3px 9px #0006;
 }
 :is(h1, small, .hint) {
@@ -135,14 +135,15 @@ main {
 	background: #6b4526;
 }
 .pile {
-	width: 15vw;
-	font-size: 1.15vw;
+	width: 14vw;
+	font-size: 1vw;
 }
 .pile > :not(.tape) {
-	gap: 0.4em;
-	aspect-ratio: 3 / 2;
-	padding: 0.4em 0.8em;
+	aspect-ratio: 5 / 3;
 	rotate: var(--r, 0deg);
+}
+.pile .folder {
+	padding: 0.4em 0.8em;
 }
 .tape {
 	align-self: center;
@@ -217,19 +218,12 @@ main {
 	border-radius: 8px 8px 0 0;
 	background: inherit;
 }
-:is(.diploma, .business) {
-	outline: 1px solid var(--red);
-	outline-offset: -0.5em;
-	background: #fffdf8;
-	align-content: center;
-	text-align: center;
-}
 .diploma {
+	align-content: center;
 	outline: 0.25em double #b08d3c;
+	outline-offset: -0.5em;
 	background: #fbf3dc;
-}
-.business {
-	justify-items: center;
+	text-align: center;
 }
 .airmail {
 	border: 8px solid;
@@ -258,10 +252,66 @@ main {
 			content-box border-box;
 	line-height: 1.6em; /* the text sits on the blue lines */
 }
+
 .aged {
 	overflow: hidden; /* cuts the tape at the edges */
 	background: #f3e3bd;
 	clip-path: polygon(0 0, 100% 0, 100% 96%, 70% 99%, 45% 95%, 20% 100%, 0 96%);
+}
+
+/* ---------- Business card: on the desk and as the contact .paper ---------- */
+.business {
+	grid-template-columns: 32% 1fr; /* red side, details */
+	align-content: stretch;
+	gap: 0;
+	overflow: clip; /* round corners for the red side too */
+	aspect-ratio: 5 / 3;
+	padding: 0;
+	border-radius: 5px;
+	background: #fbf7ee;
+	font-family: Georgia, serif;
+}
+.pile .business {
+	box-shadow:
+		0 2px #d9d0bd,
+		0 4px #fbf7ee,
+		0 6px #d9d0bd,
+		0 9px 12px #0008; /* a thick stack of cards */
+}
+.side {
+	display: grid;
+	place-items: center;
+	background: var(--red);
+	color: #fbf7ee;
+	font-size: 4em;
+	line-height: 1.2;
+}
+.details {
+	align-content: center;
+	justify-items: start;
+	gap: 0.5em;
+	padding: 0 1em;
+}
+.paper .side {
+	font-size: 8em;
+}
+.details > strong {
+	font-size: 1.35em;
+	line-height: 1.1;
+}
+.details small {
+	font-family: Arial, sans-serif;
+	letter-spacing: 0;
+}
+.paper .details {
+	gap: 1em;
+	padding: 0 1.5em;
+}
+.pile .row {
+	font-size: 1.15em;
+}
+.details .row > :hover {
+	color: var(--red);
 }
 
 /* ---------- Desktop only: a file pops up when its #id is in the URL ---------- */
@@ -326,6 +376,15 @@ main {
 	}
 	.file.page .paper {
 		min-height: 55dvh; /* a paper alone on its page is taller */
+	}
+	.paper.business {
+		grid-template: auto 1fr / 100%; /* red side on top */
+		gap: 16px;
+		aspect-ratio: auto;
+		padding-bottom: 16px;
+	}
+	.business .close {
+		color: #fbf7ee;
 	}
 	:is(.open .cover, .turned) {
 		transform: perspective(1200px) rotateY(-95deg);

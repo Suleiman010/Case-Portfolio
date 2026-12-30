@@ -1,22 +1,26 @@
-// Contact: the copy button next to the email
-const copy = document.getElementById("copy");
-const copyIcon = copy.querySelector("i");
+// Contact: the copy buttons, on the business card and in the contact file
 const email = document.getElementById("email");
 
-copy.onclick = async () => {
-  try {
-    await navigator.clipboard.writeText(email.textContent);
-    copyIcon.textContent = "check";
-    copy.ariaLabel = "Copied";
-  } catch {
-    // The browser blocked copying: select the email so it can be copied by hand
-    getSelection().selectAllChildren(email);
-  }
-  setTimeout(() => {
-    copyIcon.textContent = "content_copy";
-    copy.ariaLabel = "Copy email";
-  }, 2000);
-};
+document.querySelectorAll(".copy").forEach((button) => {
+  const icon = button.querySelector("i");
+  const iconName = icon.textContent;
+
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(email.textContent);
+      icon.textContent = "check";
+      button.ariaLabel = "Copied";
+    } catch {
+      // The browser blocked copying: show the email selected, so it can be copied by hand
+      location.hash = "file-contact";
+      getSelection().selectAllChildren(email);
+    }
+    setTimeout(() => {
+      icon.textContent = iconName;
+      button.ariaLabel = "Copy email";
+    }, 2000);
+  };
+});
 
 // Phones: the case file. The page that holds the #id in the URL is on top of the stack.
 const caseFile = document.querySelector(".case");
