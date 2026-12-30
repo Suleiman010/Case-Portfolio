@@ -20,49 +20,43 @@ body {
 	color: inherit;
 	font: inherit;
 	text-decoration: none;
+	-webkit-tap-highlight-color: transparent; /* no blue flash on tap */
 }
-.material-symbols-outlined {
-	font-size: 1.4em;
-	line-height: 0; /* icons must not push the text lines apart */
-	vertical-align: middle;
-}
-:is(h1, small, .hint) {
-	font-size: 0.82em;
-	letter-spacing: 0.15em;
-	opacity: 0.75;
-}
-:is(
-	main,
-	.card,
-	.pile,
-	.business,
-	.case,
-	.pages,
-	.file,
-	.paper,
-	.cover,
-	.timeline,
-	.jobs li
-) {
+
+/* ---------- Shared ---------- */
+:is(main, nav, div, section, article, li, .card, .pile, .business, .cover) {
 	display: grid;
 }
 :is(.desk, .turns) {
 	display: flex;
 	justify-content: space-between;
 }
-:is(.board, .card, .paper, .case) {
-	box-shadow: 0 4px 12px #0006;
-}
-:is(.board, .paper, .case) {
+:is(.board, .case, .paper, .pile > *, .jobs li, .timeline a) {
 	position: relative;
 }
 :is(.strings, .backdrop, .cover) {
 	position: absolute;
 	inset: 0;
 }
+:is(.pile > *, .page) {
+	grid-area: 1 / 1; /* on top of each other */
+}
+:is(.board, .case, .card, .paper, .logo, .pile > :not(.tape)) {
+	box-shadow: 0 3px 9px #0006;
+}
+:is(h1, small, .hint) {
+	font-size: 0.82em;
+	letter-spacing: 0.15em;
+	opacity: 0.75;
+}
+.material-symbols-outlined {
+	font-size: 1.4em;
+	line-height: 0; /* icons must not push the text lines apart */
+	vertical-align: middle;
+}
 
 /* One animation for everything: --from is where it starts, --i is its turn */
-:is(.card, .strings *, .file, .paper, :target .stamp) {
+:is(.card, .strings *, .file, .paper, :is(:target, .current) .stamp) {
 	animation: enter 0.5s calc(var(--i, 0) * 0.1s)
 		cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
 }
@@ -77,11 +71,7 @@ body {
 	transition: 0.3s;
 }
 
-/* A red string with a pin on each item: the jobs and the phone timeline */
-:is(.jobs li, .timeline a) {
-	position: relative;
-	border: 0 solid var(--red); /* the string, each list picks its side */
-}
+/* The pins on the jobs and on the phone timeline. The border next to them is the string */
 :is(.jobs li, .timeline a)::before {
 	content: "";
 	position: absolute;
@@ -111,10 +101,7 @@ main {
 	border: 10px solid #5c3d22;
 	background: #b98d5e;
 	color: #222;
-	font-size: min(
-		62vw / 56,
-		(80vh - 120px) / 35
-	); /* as big as the wall allows */
+	font-size: min(1.1vw, 2.28vh - 3.4px); /* as big as the wall allows */
 }
 .card {
 	--from: translateY(-40%);
@@ -136,10 +123,8 @@ main {
 	height: 3.2em;
 	padding: 0.25em;
 	background: #fff;
-	box-shadow: 0 2px 6px #0005;
 	object-fit: cover;
 	object-position: left; /* only the seal of the Üsküdar logo, its text is white */
-	rotate: 4deg;
 }
 
 /* ---------- Desk ---------- */
@@ -151,23 +136,13 @@ main {
 }
 .pile {
 	width: 15vw;
-	font-size: 1vw;
+	font-size: 1.15vw;
 }
-.pile > * {
-	grid-area: 1 / 1; /* on top of each other */
-}
-.pile :is(.business, .folder) {
-	position: relative;
-	aspect-ratio: 4 / 3;
-	padding: 0.4em 0.8em;
-	box-shadow: 0 2px 6px #0005;
-	font-size: 1.3em;
-	rotate: var(--r, 0deg);
-}
-.pile .business {
+.pile > :not(.tape) {
 	gap: 0.4em;
-	aspect-ratio: 8 / 5;
-	font-size: 1.1em;
+	aspect-ratio: 3 / 2;
+	padding: 0.4em 0.8em;
+	rotate: var(--r, 0deg);
 }
 .tape {
 	align-self: center;
@@ -180,10 +155,6 @@ main {
 	text-align: center;
 	rotate: -8deg;
 }
-.paper .tape {
-	margin: 2lh -12%; /* from edge to edge */
-	font-size: 1.3em;
-}
 
 /* ---------- Open file ---------- */
 .paper {
@@ -191,7 +162,8 @@ main {
 	align-content: start;
 	gap: 1lh;
 	width: min(620px, 100%);
-	padding: 32px 28px 116px; /* room for the stamp */
+	margin: auto;
+	padding: 32px 28px 48px;
 	font-size: min(16px, 4vw);
 }
 :is(h2, .cover strong) {
@@ -205,31 +177,31 @@ main {
 .stamp {
 	--from: scale(3);
 	--i: 8;
-	position: absolute;
-	inset: auto 32px 40px auto; /* bottom right */
+	justify-self: end;
 	padding: 4px 12px;
 	border: 3px solid;
 	color: var(--red);
 	font-size: 22px;
 	rotate: -12deg;
 }
+.jobs li {
+	--at: 2px auto auto -9px;
+	margin-left: 8px;
+	padding: 0 0 1lh 24px;
+	border-left: 2px solid var(--red);
+}
 .row {
 	display: flex;
 	align-items: center;
 	gap: 8px;
 }
-.paper.business {
-	padding-bottom: 48px; /* no stamp here */
-}
 .button {
 	padding: 10px;
 	border: 2px solid;
 }
-.jobs li {
-	--at: 2px auto auto -9px;
-	margin-left: 8px;
-	padding: 0 0 1lh 24px;
-	border-left-width: 2px;
+.paper .tape {
+	margin: 1lh -12%; /* from edge to edge */
+	font-size: 1.3em;
 }
 
 /* ---------- Paper styles: for a .card, a .paper, a .pile or the .cover ---------- */
@@ -245,11 +217,19 @@ main {
 	border-radius: 8px 8px 0 0;
 	background: inherit;
 }
+:is(.diploma, .business) {
+	outline: 1px solid var(--red);
+	outline-offset: -0.5em;
+	background: #fffdf8;
+	align-content: center;
+	text-align: center;
+}
 .diploma {
 	outline: 0.25em double #b08d3c;
-	outline-offset: -0.5em;
 	background: #fbf3dc;
-	text-align: center;
+}
+.business {
+	justify-items: center;
 }
 .airmail {
 	border: 8px solid;
@@ -268,8 +248,8 @@ main {
 	background: #fdf0a0;
 }
 .graph {
-	background: conic-gradient(from 90deg at 1px 1px, #fcfefc 90deg, #cfe3d6 0) 0
-		0 / 1.2em 1.2em;
+	background: conic-gradient(from 90deg at 1px 1px, #fcfefc 90deg, #cfe3d6 0);
+	background-size: 1.2em 1.2em;
 }
 .lined {
 	background:
@@ -278,29 +258,10 @@ main {
 			content-box border-box;
 	line-height: 1.6em; /* the text sits on the blue lines */
 }
-.business {
-	place-content: center;
-	justify-items: center;
-	outline: 1px solid var(--red);
-	outline-offset: -0.6em;
-	background: #fffdf8;
-	text-align: center;
-}
 .aged {
+	overflow: hidden; /* cuts the tape at the edges */
 	background: #f3e3bd;
-	clip-path: polygon(
-		0 0,
-		100% 0,
-		100% 96%,
-		85% 99%,
-		70% 95%,
-		61% 99%,
-		52% 97%,
-		44% 100%,
-		27% 96%,
-		9% 99%,
-		0 96%
-	);
+	clip-path: polygon(0 0, 100% 0, 100% 96%, 70% 99%, 45% 95%, 20% 100%, 0 96%);
 }
 
 /* ---------- Desktop only: a file pops up when its #id is in the URL ---------- */
@@ -311,14 +272,13 @@ main {
 	.file {
 		position: fixed;
 		inset: 0;
-		place-items: center;
 		background: #000b;
 	}
 }
 
 /* ---------- Phones only: a sealed case file with pages that flip ---------- */
 @media (max-width: 900px) {
-	:is(.board, .hint, .desk, .backdrop) {
+	:is(.board, .hint, .desk, .backdrop, .page > .file + .file .close) {
 		display: none;
 	}
 	body {
@@ -351,36 +311,40 @@ main {
 	}
 
 	/* All pages lie on one pile, JS marks the .current one and the .turned ones */
-	.file {
-		grid-area: 1 / 1;
-		justify-items: center;
-		padding: 20px 20px 10px 14px;
+	.page {
+		align-content: start;
+		gap: 16px;
+		padding: 24px 16px 16px;
+		scroll-padding: 24px;
 		overflow-y: auto;
 		touch-action: pan-y pinch-zoom;
 		transform-origin: left;
 		transition: 0.5s;
 	}
-	.paper {
-		box-shadow: 5px 5px #ddd; /* the page below */
+	.page:not(.current, .turned) {
+		opacity: 0; /* pages below the open one fade, so they never pop in or out */
+	}
+	.file.page .paper {
+		min-height: 55dvh; /* a paper alone on its page is taller */
 	}
 	:is(.open .cover, .turned) {
 		transform: perspective(1200px) rotateY(-95deg);
 	}
-	:is(.open .cover, .file:not(.current)) {
+	:is(.open .cover, .page:not(.current)) {
 		visibility: hidden;
 	}
 
-	/* Timeline: a red string with a pin for each page */
+	/* Timeline: a pin for each page */
 	.timeline {
 		grid: auto / auto-flow 1fr; /* one column per page */
 		padding-top: 8px;
-		font-size: min(14px, 2.5vw);
+		font-size: min(13px, 2.6vw);
 		text-align: center;
 	}
 	.timeline a {
 		--at: -9px auto auto calc(50% - 8px);
 		padding-top: 14px;
-		border-top-width: 2px;
+		border-top: 2px solid var(--red);
 	}
 	.turns button {
 		padding: 10px 20px;

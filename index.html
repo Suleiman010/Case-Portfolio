@@ -7,6 +7,7 @@
   <meta name="description" content="Suleiman Mubarak, software engineer based in Istanbul.">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=arrow_back,arrow_forward,check,close,code,content_copy,fingerprint,location_on,lock,mail,school,translate,work&display=block">
   <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
 </head>
 <body>
 
@@ -108,23 +109,23 @@
 
   <!-- THE FILES
        Desktop: each one pops up when its #id is in the URL.
-       Phones: they are the pages of one sealed case file (timeline, pages, buttons, cover). -->
+       Phones: they are pages in one sealed case file (timeline, pages, buttons, cover).
+       Each .page needs one link in the timeline. -->
   <div class="case">
 
     <nav class="timeline" aria-label="Case file pages">
       <a href="#file-profile">Profile</a>
-      <a href="#file-location">City</a>
       <a href="#file-education">Degree</a>
-      <a href="#file-languages">Languages</a>
+      <a href="#file-location">City &amp; languages</a>
       <a href="#file-skills">Skills</a>
       <a href="#file-experience">Work</a>
       <a href="#file-projects">Projects</a>
-      <a href="#file-contact">Email</a>
+      <a href="#file-contact">Contact</a>
     </nav>
 
     <div class="pages">
 
-      <section class="file" id="file-profile">
+      <section class="file page" id="file-profile">
         <a class="backdrop" href="#" aria-label="Close"></a>
         <article class="paper folder">
           <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
@@ -132,45 +133,42 @@
           <h2>SULEIMAN MUBARAK</h2>
           <p>Software engineer focused on frontend, based in Istanbul.</p>
           <p>Works remotely for Logicfarm, a US-based company.</p>
-          <strong class="stamp">IDENTIFIED</strong>
         </article>
       </section>
 
-      <section class="file" id="file-location">
-        <a class="backdrop" href="#" aria-label="Close"></a>
-        <article class="paper airmail">
-          <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
-          <small><i class="material-symbols-outlined" aria-hidden="true">location_on</i> LAST KNOWN LOCATION</small>
-          <h2>ISTANBUL, TÜRKIYE</h2>
-          <p>Works remotely for a US-based company.</p>
-          <strong class="stamp">LOCATED</strong>
-        </article>
-      </section>
-
-      <section class="file" id="file-education">
+      <section class="file page" id="file-education">
         <a class="backdrop" href="#" aria-label="Close"></a>
         <article class="paper diploma">
           <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
           <small><i class="material-symbols-outlined" aria-hidden="true">school</i> BACHELOR'S DEGREE</small>
           <h2>SOFTWARE ENGINEERING</h2>
           <p>Graduate of Üsküdar University, Istanbul.</p>
-          <strong class="stamp">GRADUATED</strong>
         </article>
       </section>
 
-      <section class="file" id="file-languages">
-        <a class="backdrop" href="#" aria-label="Close"></a>
-        <article class="paper sticky">
-          <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
-          <h2>LANGUAGES</h2>
-          <p>English</p>
-          <p>Arabic</p>
-          <p>Turkish</p>
-          <strong class="stamp">TRILINGUAL</strong>
-        </article>
-      </section>
+      <!-- Two short papers on one page -->
+      <div class="page">
+        <section class="file" id="file-location">
+          <a class="backdrop" href="#" aria-label="Close"></a>
+          <article class="paper airmail">
+            <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
+            <small><i class="material-symbols-outlined" aria-hidden="true">location_on</i> LAST KNOWN LOCATION</small>
+            <h2>ISTANBUL, TÜRKIYE</h2>
+            <p>Works remotely for a US-based company.</p>
+          </article>
+        </section>
 
-      <section class="file" id="file-skills">
+        <section class="file" id="file-languages">
+          <a class="backdrop" href="#" aria-label="Close"></a>
+          <article class="paper sticky">
+            <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
+            <h2>LANGUAGES</h2>
+            <p>English, Arabic, Turkish</p>
+          </article>
+        </section>
+      </div>
+
+      <section class="file page" id="file-skills">
         <a class="backdrop" href="#" aria-label="Close"></a>
         <article class="paper lined">
           <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
@@ -178,11 +176,10 @@
           <h2>REACT, VUE, NEXT.JS</h2>
           <p><strong>Also on record:</strong> TypeScript, JavaScript</p>
           <p><strong>Standard procedure:</strong> testing, accessibility</p>
-          <strong class="stamp">VERIFIED</strong>
         </article>
       </section>
 
-      <section class="file" id="file-experience">
+      <section class="file page" id="file-experience">
         <a class="backdrop" href="#" aria-label="Close"></a>
         <article class="paper graph">
           <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
@@ -196,7 +193,7 @@
         </article>
       </section>
 
-      <section class="file" id="file-projects">
+      <section class="file page" id="file-projects">
         <a class="backdrop" href="#" aria-label="Close"></a>
         <article class="paper aged">
           <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
@@ -205,7 +202,7 @@
         </article>
       </section>
 
-      <section class="file" id="file-contact">
+      <section class="file page" id="file-contact">
         <a class="backdrop" href="#" aria-label="Close"></a>
         <article class="paper business">
           <a class="close" href="#" aria-label="Close"><i class="material-symbols-outlined" aria-hidden="true">close</i></a>
@@ -236,7 +233,6 @@
       <small><i class="material-symbols-outlined" aria-hidden="true">lock</i> CONFIDENTIAL</small>
       <strong>SULEIMAN MUBARAK</strong>
       <span>Software engineer</span>
-      <!-- Wax seal: two halves on a red string, --side = where each half falls -->
       <svg class="seal" viewBox="-60 -60 120 150" width="100%" height="150" aria-hidden="true">
         <radialGradient id="wax" cx="0" cy="0" r="55" gradientUnits="userSpaceOnUse">
           <stop offset="0.73" stop-color="#a51d1d" />
@@ -259,71 +255,6 @@
     </button>
 
   </div>
-
-  <script>
-    const copy = document.getElementById("copy");
-    const copyIcon = copy.querySelector("i");
-    const email = document.getElementById("email");
-
-    copy.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(email.textContent);
-        copyIcon.textContent = "check";
-        copy.ariaLabel = "Copied";
-      } catch {
-        // The browser blocked copying: select the email so it can be copied by hand
-        getSelection().selectAllChildren(email);
-      }
-      setTimeout(() => {
-        copyIcon.textContent = "content_copy";
-        copy.ariaLabel = "Copy email";
-      }, 2000);
-    };
-
-    // Phones: the case file. The page whose #id is in the URL is on top of the stack.
-    const caseFile = document.querySelector(".case");
-    const files = [...document.querySelectorAll(".file")];
-    const pins = document.querySelectorAll(".timeline a");
-    const back = document.querySelector(".back");
-    const next = document.querySelector(".next");
-    let page = 0;
-
-    function showPage() {
-      page = Math.max(0, files.findIndex((file) => "#" + file.id === location.hash));
-      files.forEach((file, i) => {
-        file.classList.toggle("current", i === page);
-        file.classList.toggle("turned", i < page);
-        pins[i].setAttribute("aria-current", i === page);
-      });
-      back.disabled = page === 0;
-      next.disabled = page === files.length - 1;
-    }
-    function turn(step) {
-      if (files[page + step]) location.hash = files[page + step].id;
-    }
-    files.forEach((file, i) => (file.style.zIndex = 20 - i)); // first page on top
-    addEventListener("hashchange", showPage);
-    back.onclick = () => turn(-1);
-    next.onclick = () => turn(1);
-
-    // Break the seal, or close the file again with the X
-    document.querySelector(".cover").onclick = () => {
-      caseFile.classList.add("open");
-      showPage();
-    };
-    document.querySelectorAll(".close").forEach((x) => {
-      x.onclick = () => caseFile.classList.remove("open");
-    });
-
-    // Swipe to turn the page
-    const pages = document.querySelector(".pages");
-    let startX = 0;
-    pages.ontouchstart = (e) => (startX = e.touches[0].clientX);
-    pages.ontouchend = (e) => {
-      const moved = e.changedTouches[0].clientX - startX;
-      if (caseFile.classList.contains("open") && Math.abs(moved) > 50) turn(moved < 0 ? 1 : -1);
-    };
-  </script>
 
 </body>
 </html>
