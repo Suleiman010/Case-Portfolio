@@ -112,7 +112,7 @@ main {
 	rotate: var(--r);
 	transform-origin: top; /* swings from the pin */
 }
-:is(.card, .pile):is(:hover, :focus-visible) {
+:is(.card, .pile:has(a)):is(:hover, :focus-visible) {
 	rotate: 0deg;
 	scale: 1.06;
 }
@@ -147,14 +147,14 @@ main {
 }
 .tape {
 	align-self: center;
-	margin: 0 -6%;
 	padding: 0.7em;
 	background:
 		linear-gradient(#f5c518, #f5c518) center / 100% 60% no-repeat,
 		repeating-linear-gradient(-45deg, #222 0 0.6em, #f5c518 0 1.2em);
 	font-weight: bold;
 	text-align: center;
-	rotate: -8deg;
+	box-shadow: 0 1px 3px #0006;
+	transform: skewY(-8deg); /* slanted, but the ends stay on the folder edges */
 }
 
 /* ---------- Open file ---------- */
@@ -201,7 +201,7 @@ main {
 	border: 2px solid;
 }
 .paper .tape {
-	margin: 1lh -12%; /* from edge to edge */
+	margin: 1lh -28px; /* from edge to edge */
 	font-size: 1.3em;
 }
 
@@ -251,12 +251,6 @@ main {
 		linear-gradient(#fffdf4 1.4em, #b5cfe8 0 1.46em, #fffdf4 0) 0 0 / 100% 1.6em
 			content-box border-box;
 	line-height: 1.6em; /* the text sits on the blue lines */
-}
-
-.aged {
-	overflow: hidden; /* cuts the tape at the edges */
-	background: #f3e3bd;
-	clip-path: polygon(0 0, 100% 0, 100% 96%, 70% 99%, 45% 95%, 20% 100%, 0 96%);
 }
 
 /* ---------- Business card: on the desk and as the contact .paper ---------- */
