@@ -89,7 +89,7 @@ main {
 	margin: 0.3em 0;
 }
 .card small {
-	color: #777;
+	color: #5a5a5a;
 	letter-spacing: 0.1em;
 }
 
@@ -222,7 +222,7 @@ main {
 }
 .kicker {
 	margin: 0 0 12px;
-	color: #888;
+	color: #5a5a5a;
 	font-size: 13px;
 	letter-spacing: 0.2em;
 }
@@ -286,6 +286,89 @@ main {
 	}
 }
 
+/* ---------- Paper styles: work on a .card, a .sheet or a .paper ---------- */
+
+/* Folder with a tab */
+.folder {
+	background: #ecd6a0;
+}
+.folder::before {
+	content: "";
+	position: absolute;
+	bottom: 100%;
+	left: 0;
+	width: 35%;
+	height: 1.2em;
+	background: inherit;
+	border-radius: 0.5em 0.5em 0 0;
+}
+
+/* Certificate with a gold frame */
+.diploma {
+	background: #fbf3dc;
+	outline: 0.25em double #b08d3c;
+	outline-offset: -0.5em;
+	text-align: center;
+}
+
+/* Airmail letter */
+.airmail {
+	border: 8px solid;
+	border-image: repeating-linear-gradient(-45deg, #c62828 0 12px, #fff 0 20px, #2a5d9f 0 32px, #fff 0 40px) 8;
+}
+
+/* Notebook page: every text row is 1.6em, same as the blue lines */
+.lined {
+	line-height: 1.6em;
+	background:
+		linear-gradient(#e59a9a, #e59a9a) -0.5em 0 / 1px 100% repeat-y content-box border-box,
+		linear-gradient(transparent 1.4em, #b5cfe8 0 1.46em, transparent 0) 0 0 / 100% 1.6em content-box border-box,
+		#fffdf4;
+}
+.lined strong {
+	margin: 0;
+}
+.lined h2,
+.lined p {
+	margin: 0 0 1lh;
+}
+
+/* Graph paper */
+.graph {
+	background:
+		linear-gradient(#cfe3d6 1px, transparent 0) 0 0 / 1.2em 1.2em,
+		linear-gradient(90deg, #cfe3d6 1px, transparent 0) 0 0 / 1.2em 1.2em,
+		#fcfefc;
+}
+
+/* Printer paper: holes on both sides, green stripes */
+.fax {
+	background:
+		radial-gradient(circle at 0.7em 50%, #444 0.22em, transparent 0.26em) 0 0 / 100% 1.6em,
+		radial-gradient(circle at calc(100% - 0.7em) 50%, #444 0.22em, transparent 0.26em) 0 0 / 100% 1.6em,
+		repeating-linear-gradient(#fff 0 1.6em, #e4f1e4 0 3.2em);
+}
+.sheet.fax {
+	padding-inline: 1.4em;
+}
+.fax .close {
+	right: 30px; /* clear of the holes */
+}
+
+/* Old typing paper with a torn bottom */
+.aged {
+	background: radial-gradient(#faf0d6, #e8d3a2);
+	clip-path: polygon(0 0, 100% 0, 100% 96%, 93% 99%, 85% 96%, 78% 98%, 70% 95%, 61% 99%, 52% 97%, 44% 100%, 35% 96%, 27% 98%, 18% 95%, 9% 99%, 0 96%);
+}
+
+/* keep the stamp above the torn edge */
+.paper.aged {
+	padding-bottom: 96px;
+}
+.aged .stamp {
+	bottom: 40px;
+}
+
 /* Phones + tablets: cards in a simple grid, no strings */
 @media (max-width: 900px) {
 	main {
@@ -301,7 +384,8 @@ main {
 		font-size: 13px;
 	}
 	.card {
-		position: static;
+		position: relative;
+		inset: 0;
 		width: auto;
 	}
 	.card:first-child {
