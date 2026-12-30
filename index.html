@@ -37,6 +37,33 @@
       <circle r="2.5" />
     </svg>
 
+    <!-- Window: main.js sets day / dusk / night, clear / cloudy / rain / snow and the text.
+         It links to Open-Meteo because their free weather data asks for a credit -->
+    <a class="window day cloudy" href="https://open-meteo.com/" target="_blank" rel="noopener" title="Istanbul right now. Weather data by Open-Meteo.com">
+      <svg viewBox="-11 -7 102 124" aria-hidden="true">
+        <!-- Sky -->
+        <rect width="80" height="100" fill="var(--sky)" />
+        <circle class="sun" cx="58" cy="18" r="6" fill="var(--sun)" />
+        <path class="clouds" fill="var(--clouds)" d="M-4 24a6 6 0 0 1 5-9a10 10 0 0 1 18-3a8 8 0 0 1 12 6a4 4 0 0 1 1 6zM42 31a4 4 0 0 1 2-7a8 8 0 0 1 14-3a7 7 0 0 1 11 4a3 3 0 0 1 1 6z" />
+        <!-- Far buildings, near buildings, dark windows, lit windows -->
+        <path fill="var(--far)" d="M0 100V44H8V39H17V50H21V36H24V32H27V24H28V32H31V36H34V50H38V43H48V50H52V39L66 34V50H70V41H80V100z" />
+        <path fill="var(--near)" d="M0 100V74H7V69H5V62L10 57L15 62V69H13V74H24V84L35 74L39 78V73H42V81L46 84V67H56V62H64V67H71V55H72V67H80V100z" />
+        <path stroke="var(--panes)" stroke-width="2.5" stroke-dasharray="3 4" d="M5 79V100M12 79V100M19 79V100M31 87V100M39 87V100M52 72V100M59 72V100M66 72V100M73 72V100" />
+        <path stroke="var(--lights, none)" stroke-width="2.5" d="M12 79v3M19 86v3M31 87v3M52 79v3M66 72v3M66 79v3M73 86v3M12 43v2M26 40v2M61 41v2" />
+        <!-- Each drop line starts sideways behind the frame, so they do not fall in rows -->
+        <path class="drops" fill="none" stroke="#b9c4ca" stroke-width="0.8" d="M18 0H10L4 100M24 0H22L16 100M47 0H34L28 100M51 0H46L40 100M68 0H58L52 100M73 0H70L64 100M83 0H77L71 100" />
+        <!-- Frame, sill -->
+        <path d="M0 0H80V100H0zM0 50H80" fill="none" stroke="#2b2520" stroke-width="6" />
+        <path d="M-3-3H83V103H-3zM0 50H80" fill="none" stroke="#51473d" stroke-width="4" />
+        <path d="M-10 108H90" stroke="#63574b" stroke-width="6" />
+        <path d="M-7 113H87" stroke="#40372f" stroke-width="4" />
+      </svg>
+      <div class="plaque">
+        <span>Istanbul</span>
+        <span id="weather"></span>
+      </div>
+    </a>
+
     <div class="board">
 
       <!-- Strings: one from the profile to every card, behind the cards so they don't cross the text.

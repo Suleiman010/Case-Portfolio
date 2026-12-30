@@ -25,7 +25,19 @@ body {
 }
 
 /* ---------- Shared ---------- */
-:is(main, nav, div, section, article, li, .card, .pile, .business, .cover) {
+:is(
+	main,
+	nav,
+	div,
+	section,
+	article,
+	li,
+	.card,
+	.pile,
+	.business,
+	.cover,
+	.window
+) {
 	display: grid;
 }
 :is(.desk, .turns) {
@@ -95,15 +107,6 @@ main {
 	gap: 12px;
 	color: #fff;
 }
-.clock {
-	position: absolute;
-	inset: 7vh auto auto 5.5vw; /* top left */
-	width: 8vw;
-	fill: #222;
-	font: bold 11px Georgia;
-	text-anchor: middle;
-	filter: drop-shadow(0 3px 4px #0008);
-}
 .board {
 	box-sizing: content-box; /* 16:10 without the frame, so the pins fit */
 	width: 56em;
@@ -136,6 +139,88 @@ main {
 	filter: grayscale(0.5) brightness(0.85);
 	object-fit: cover;
 	object-position: left; /* only the seal of the Üsküdar logo, its text is white */
+}
+
+/* ---------- Clock and window ---------- */
+.clock {
+	position: absolute;
+	inset: 7vh auto auto 5.5vw; /* top left */
+	width: 8vw;
+	fill: #222;
+	font: bold 11px Georgia;
+	text-anchor: middle;
+	filter: drop-shadow(0 3px 4px #0008);
+}
+
+/* main.js adds the sky and weather classes */
+.window {
+	--sky: #83929b;
+	--sun: #d6c48f;
+	--clouds: #a9b4b8;
+	--far: #6f7e86;
+	--near: #38434a;
+	--panes: #2a3339;
+	position: absolute;
+	inset: 7vh 3.5vw auto auto; /* top right */
+	width: 12vw;
+	justify-items: center;
+	gap: 0.9rem;
+}
+.window svg {
+	width: 100%;
+	filter: drop-shadow(0 3px 4px #0008);
+}
+.window.dusk {
+	--sky: #55647a;
+	--sun: #c4a898;
+	--clouds: #67748a;
+	--far: #434f63;
+	--near: #1f2631;
+	--panes: #171d26;
+	--lights: #c2a257;
+}
+.window.night {
+	--sky: #1c262f;
+	--sun: var(--paper); /* the moon */
+	--clouds: #303d47;
+	--far: #151d24;
+	--near: #0b0f12;
+	--panes: #161d23;
+	--lights: #c2a257;
+}
+.dusk .sun {
+	translate: 0 17px; /* low, behind the roofs */
+}
+.plaque {
+	padding: 0.4rem 0.6rem;
+	border: 5px solid #51473d; /* the same wood as the window and the clock */
+	background: var(--paper);
+	box-shadow:
+		inset 0 0 0 2px #2b2520,
+		0 3px 4px #0008;
+	color: #222;
+	font-size: 0.85rem;
+	font-weight: bold;
+	text-align: center;
+	white-space: nowrap;
+}
+.drops {
+	stroke-dasharray: 7 13; /* rain: 7 long, then a gap of 13 */
+	animation: fall 0.5s linear infinite;
+}
+.snow .drops {
+	stroke-width: 3;
+	stroke-linecap: round;
+	stroke-dasharray: 0 20; /* snow: only dots, and slower */
+	animation-duration: 4s;
+}
+@keyframes fall {
+	to {
+		stroke-dashoffset: -20;
+	}
+}
+:is(.clear .clouds, .rain .sun, .snow .sun, .clear .drops, .cloudy .drops) {
+	display: none;
 }
 
 /* ---------- Desk ---------- */
@@ -333,7 +418,15 @@ main {
 
 /* ---------- Phones only: a sealed case file with pages that flip ---------- */
 @media (max-width: 900px) {
-	:is(.clock, .board, .hint, .desk, .backdrop, .page > .file + .file .close) {
+	:is(
+		.clock,
+		.window,
+		.board,
+		.hint,
+		.desk,
+		.backdrop,
+		.page > .file + .file .close
+	) {
 		display: none;
 	}
 	body {
