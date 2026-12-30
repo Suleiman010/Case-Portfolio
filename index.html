@@ -15,56 +15,58 @@
 
     <div class="board">
 
-      <!-- The two long strings run behind the cards, so they don't cross the text -->
+      <!-- Strings: one from the profile to every card, behind the cards so they don't cross the text.
+           The SVG is 160 x 100 units, the same shape as the board (16:10) -->
       <svg class="strings" viewBox="0 0 160 100" aria-hidden="true">
         <g fill="none" stroke="#c62828" stroke-width="0.35" stroke-dasharray="1">
-          <path pathLength="1" style="--i:10" d="M80 8 Q55 42 30.4 64" />
-          <path pathLength="1" style="--i:11" d="M80 8 Q105 42 129.6 64" />
+          <path pathLength="1" style="--i:8" d="M80 36 L30.4 12" />
+          <path pathLength="1" style="--i:9" d="M80 36 L129.6 12" />
+          <path pathLength="1" style="--i:10" d="M80 36 L30.4 62" />
+          <path pathLength="1" style="--i:11" d="M80 36 L80 72" />
+          <path pathLength="1" style="--i:12" d="M80 36 L129.6 62" />
         </g>
       </svg>
 
       <!-- Cards: --x / --y = position, --r = tilt, --i = order they drop in -->
-      <a class="card folder" href="#file-profile" style="--x:36%; --y:8%; --r:-1deg; --i:1">
+      <a class="card folder" href="#file-profile" style="--x:36%; --y:36%; --r:-1deg; --i:1">
         <small>PROFILE</small>
         <strong>Suleiman Mubarak</strong>
         <span>Software engineer</span>
       </a>
-      <a class="card diploma" href="#file-education" style="--x:5%; --y:14%; --r:-3deg; --i:2">
+      <a class="card diploma" href="#file-education" style="--x:5%; --y:12%; --r:-3deg; --i:2">
         <small>EDUCATION</small>
         <strong>Software Engineering</strong>
         <span>Üsküdar University</span>
       </a>
-      <a class="card airmail" href="#file-location" style="--x:67%; --y:14%; --r:3deg; --i:3">
+      <a class="card airmail" href="#file-location" style="--x:67%; --y:12%; --r:3deg; --i:3">
         <small>LOCATION</small>
         <strong>Istanbul</strong>
         <span>Where I am based</span>
       </a>
-      <a class="card lined" href="#file-intern" style="--x:5%; --y:64%; --r:2deg; --i:4">
-        <small>FIRST JOB</small>
-        <strong>Intern at Logicfarm</strong>
-        <span>Started May 1, 2025</span>
+      <a class="card lined" href="#file-skills" style="--x:5%; --y:62%; --r:2deg; --i:4">
+        <small>SKILLS</small>
+        <strong>React, Vue, Next.js</strong>
+        <span>TypeScript, JavaScript</span>
       </a>
-      <a class="card graph" href="#file-job" style="--x:67%; --y:64%; --r:-2deg; --i:5">
-        <small>CURRENT JOB</small>
+      <a class="card graph" href="#file-experience" style="--x:36%; --y:72%; --r:1deg; --i:5">
+        <small>EXPERIENCE</small>
         <strong>Full time at Logicfarm</strong>
-        <span>September 2025 to now</span>
+        <span>Active since Sep 2025</span>
+      </a>
+      <a class="card sticky" href="#file-languages" style="--x:67%; --y:62%; --r:-2deg; --i:6">
+        <small>LANGUAGES</small>
+        <strong>English, Arabic, Turkish</strong>
+        <span>I speak all three</span>
       </a>
 
-      <!-- Strings + pins. The SVG is 160 x 100 units, the same shape as the board (16:10).
-           A pin sits at: x = card left % × 1.6 + 22.4,  y = card top % -->
-      <svg class="strings" viewBox="0 0 160 100" pointer-events="none" aria-hidden="true">
-        <g fill="none" stroke="#c62828" stroke-width="0.35" stroke-dasharray="1">
-          <path pathLength="1" style="--i:8" d="M80 8 Q55 10 30.4 14" />
-          <path pathLength="1" style="--i:9" d="M80 8 Q105 10 129.6 14" />
-          <path pathLength="1" style="--i:12" d="M30.4 64 Q80 67 129.6 64" />
-        </g>
-        <g fill="#c62828">
-          <circle style="--i:4" cx="80"    cy="8"  r="1.2" />
-          <circle style="--i:5" cx="30.4"  cy="14" r="1.2" />
-          <circle style="--i:6" cx="129.6" cy="14" r="1.2" />
-          <circle style="--i:7" cx="30.4"  cy="64" r="1.2" />
-          <circle style="--i:8" cx="129.6" cy="64" r="1.2" />
-        </g>
+      <!-- Pins, in front of the cards: cx = card left % × 1.6 + 22.4,  cy = card top % -->
+      <svg class="strings" viewBox="0 0 160 100" fill="#c62828" pointer-events="none" aria-hidden="true">
+        <circle style="--i:3" cx="80" cy="36" r="1.2" />
+        <circle style="--i:4" cx="30.4" cy="12" r="1.2" />
+        <circle style="--i:5" cx="129.6" cy="12" r="1.2" />
+        <circle style="--i:6" cx="30.4" cy="62" r="1.2" />
+        <circle style="--i:7" cx="80" cy="72" r="1.2" />
+        <circle style="--i:8" cx="129.6" cy="62" r="1.2" />
       </svg>
     </div>
 
@@ -92,12 +94,13 @@
 
     <nav class="timeline" aria-label="Case file pages">
       <a href="#file-profile">Profile</a>
-      <a href="#file-location">Istanbul</a>
+      <a href="#file-location">City</a>
       <a href="#file-education">Degree</a>
-      <a href="#file-intern">May<br>2025</a>
-      <a href="#file-job">Sep<br>2025</a>
+      <a href="#file-languages">Languages</a>
+      <a href="#file-skills">Skills</a>
+      <a href="#file-experience">Work</a>
       <a href="#file-projects">Projects</a>
-      <a href="#file-contact">Contact</a>
+      <a href="#file-contact">Email</a>
     </nav>
 
     <div class="pages">
@@ -109,7 +112,7 @@
           <small>PROFILE</small>
           <h2>SULEIMAN MUBARAK</h2>
           <p>Software engineer based in Istanbul.</p>
-          <p>Working full time at Logicfarm.</p>
+          <p>Working remotely at Logicfarm (US).</p>
           <p>Software Engineering graduate of Üsküdar University.</p>
           <strong class="stamp">IDENTIFIED</strong>
         </article>
@@ -137,25 +140,44 @@
         </article>
       </section>
 
-      <section class="file" id="file-intern">
+      <section class="file" id="file-languages">
         <a class="backdrop" href="#" aria-label="Close"></a>
-        <article class="paper lined">
+        <article class="paper sticky">
           <a class="close" href="#" aria-label="Close">✕</a>
-          <small>MAY 2025 TO SEPTEMBER 2025</small>
-          <h2>INTERN AT LOGICFARM</h2>
-          <p>I joined Logicfarm as an intern on May 1, 2025.</p>
-          <p>In September 2025 it became a full-time job.</p>
-          <strong class="stamp">HIRED</strong>
+          <small>LANGUAGES</small>
+          <h2>I SPEAK THREE</h2>
+          <p><strong>English:</strong> Hello!</p>
+          <p><strong>Arabic:</strong> <span lang="ar">مرحبا</span></p>
+          <p><strong>Turkish:</strong> <span lang="tr">Merhaba!</span></p>
+          <strong class="stamp">TRILINGUAL</strong>
         </article>
       </section>
 
-      <section class="file" id="file-job">
+      <section class="file" id="file-skills">
+        <a class="backdrop" href="#" aria-label="Close"></a>
+        <article class="paper lined">
+          <a class="close" href="#" aria-label="Close">✕</a>
+          <small>FRONTEND</small>
+          <h2>MY SKILLS</h2>
+          <p><strong>Web:</strong> React, Vue, Next.js</p>
+          <p><strong>Code:</strong> TypeScript, JavaScript</p>
+          <p><strong>Also:</strong> testing, accessibility</p>
+          <strong class="stamp">VERIFIED</strong>
+        </article>
+      </section>
+
+      <section class="file" id="file-experience">
         <a class="backdrop" href="#" aria-label="Close"></a>
         <article class="paper graph">
           <a class="close" href="#" aria-label="Close">✕</a>
-          <small>SEPTEMBER 2025 TO NOW</small>
-          <h2>FULL TIME AT LOGICFARM</h2>
-          <p>I have been a full-time software engineer at Logicfarm since September 2025.</p>
+          <small>MAY 2025 TO NOW</small>
+          <h2>EXPERIENCE</h2>
+          <p>I work remotely for Logicfarm, a US-based company.</p>
+          <!-- Newest job first. aria-current = the active one (red pin, bold) -->
+          <ol class="jobs">
+            <li aria-current="true"><strong>Full time at Logicfarm</strong>September 2025 to now</li>
+            <li><strong>Intern at Logicfarm</strong>May 1 to September 2025</li>
+          </ol>
           <strong class="stamp">ACTIVE</strong>
         </article>
       </section>
