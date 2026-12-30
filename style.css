@@ -24,6 +24,11 @@ img {
 	font: inherit;
 	text-decoration: none;
 }
+.material-symbols-outlined {
+	font-size: 1.4em;
+	line-height: 0; /* icons must not push the text lines apart */
+	vertical-align: middle;
+}
 :is(h1, small, .hint) {
 	font-size: 0.82em;
 	letter-spacing: 0.15em;
@@ -171,8 +176,13 @@ main {
 	font-size: 22px;
 	rotate: -12deg;
 }
-#copy {
-	padding: 10px 16px;
+.row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.button {
+	padding: 10px;
 	border: 2px solid;
 }
 .jobs {
