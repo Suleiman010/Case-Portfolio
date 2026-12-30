@@ -95,6 +95,15 @@ main {
 	gap: 12px;
 	color: #fff;
 }
+.clock {
+	position: absolute;
+	inset: 7vh auto auto 5.5vw; /* top left */
+	width: 8vw;
+	fill: #222;
+	font: bold 11px Georgia;
+	text-anchor: middle;
+	filter: drop-shadow(0 3px 4px #0008);
+}
 .board {
 	box-sizing: content-box; /* 16:10 without the frame, so the pins fit */
 	width: 56em;
@@ -324,7 +333,7 @@ main {
 
 /* ---------- Phones only: a sealed case file with pages that flip ---------- */
 @media (max-width: 900px) {
-	:is(.board, .hint, .desk, .backdrop, .page > .file + .file .close) {
+	:is(.clock, .board, .hint, .desk, .backdrop, .page > .file + .file .close) {
 		display: none;
 	}
 	body {

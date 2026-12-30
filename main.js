@@ -22,6 +22,18 @@ document.querySelectorAll(".copy").forEach((button) => {
   };
 });
 
+// Wall clock: turn the hands to the real time, every second
+const [hourHand, minuteHand, secondHand] = document.querySelectorAll(".hand");
+
+function tick() {
+  const now = new Date();
+  hourHand.style.rotate = now.getHours() * 30 + now.getMinutes() / 2 + "deg";
+  minuteHand.style.rotate = now.getMinutes() * 6 + "deg";
+  secondHand.style.rotate = now.getSeconds() * 6 + "deg";
+}
+tick();
+setInterval(tick, 1000);
+
 // Phones: the case file. The page that holds the #id in the URL is on top of the stack.
 const caseFile = document.querySelector(".case");
 const pages = [...document.querySelectorAll(".page")];
