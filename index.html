@@ -77,87 +77,119 @@
   </nav>
 
 
-  <!-- THE FILES: each opens when its #id is in the URL -->
+  <!-- THE FILES
+       Desktop: each one pops up when its #id is in the URL.
+       Phones: they are the pages of one sealed case file (cover, timeline, pages). -->
+  <div class="case">
 
-  <section class="file" id="file-profile">
-    <a class="backdrop" href="#" aria-label="Close"></a>
-    <article class="paper folder">
-      <a class="close" href="#" aria-label="Close">✕</a>
-      <p class="kicker">PROFILE</p>
-      <h2>SULEIMAN MUBARAK</h2>
-      <p>Software engineer based in Istanbul.</p>
-      <p>Working full time at Logicfarm.</p>
-      <p>Software Engineering graduate of Üsküdar University.</p>
-      <span class="stamp">IDENTIFIED</span>
-    </article>
-  </section>
+    <button class="cover folder" type="button">
+      <span class="kicker">CONFIDENTIAL</span>
+      <strong>SULEIMAN MUBARAK</strong>
+      <span>Software engineer</span>
+      <span class="seal"></span>
+      <span>Tap to break the seal</span>
+    </button>
 
-  <section class="file" id="file-education">
-    <a class="backdrop" href="#" aria-label="Close"></a>
-    <article class="paper diploma">
-      <a class="close" href="#" aria-label="Close">✕</a>
-      <p class="kicker">ÜSKÜDAR UNIVERSITY</p>
-      <h2>SOFTWARE ENGINEERING</h2>
-      <p>I graduated as a software engineer from Üsküdar University in Istanbul.</p>
-      <span class="stamp">GRADUATED</span>
-    </article>
-  </section>
+    <nav class="timeline" aria-label="Case file pages">
+      <a href="#file-profile">Profile</a>
+      <a href="#file-location">Istanbul</a>
+      <a href="#file-education">Degree</a>
+      <a href="#file-intern">May<br>2025</a>
+      <a href="#file-job">Sep<br>2025</a>
+      <a href="#file-projects">Projects</a>
+      <a href="#file-contact">Contact</a>
+    </nav>
 
-  <section class="file" id="file-location">
-    <a class="backdrop" href="#" aria-label="Close"></a>
-    <article class="paper airmail">
-      <a class="close" href="#" aria-label="Close">✕</a>
-      <p class="kicker">LOCATION</p>
-      <h2>ISTANBUL</h2>
-      <p>I am based in Istanbul, Türkiye.</p>
-      <span class="stamp">LOCATED</span>
-    </article>
-  </section>
+    <div class="pages">
 
-  <section class="file" id="file-intern">
-    <a class="backdrop" href="#" aria-label="Close"></a>
-    <article class="paper lined">
-      <a class="close" href="#" aria-label="Close">✕</a>
-      <p class="kicker">MAY 2025 TO SEPTEMBER 2025</p>
-      <h2>INTERN AT LOGICFARM</h2>
-      <p>I joined Logicfarm as an intern on May 1, 2025.</p>
-      <p>In September 2025 it became a full-time job.</p>
-      <span class="stamp">HIRED</span>
-    </article>
-  </section>
+      <section class="file" id="file-profile">
+        <a class="backdrop" href="#" aria-label="Close"></a>
+        <article class="paper folder">
+          <a class="close" href="#" aria-label="Close">✕</a>
+          <p class="kicker">PROFILE</p>
+          <h2>SULEIMAN MUBARAK</h2>
+          <p>Software engineer based in Istanbul.</p>
+          <p>Working full time at Logicfarm.</p>
+          <p>Software Engineering graduate of Üsküdar University.</p>
+          <span class="stamp">IDENTIFIED</span>
+        </article>
+      </section>
 
-  <section class="file" id="file-job">
-    <a class="backdrop" href="#" aria-label="Close"></a>
-    <article class="paper graph">
-      <a class="close" href="#" aria-label="Close">✕</a>
-      <p class="kicker">SEPTEMBER 2025 TO NOW</p>
-      <h2>FULL TIME AT LOGICFARM</h2>
-      <p>I have been a full-time software engineer at Logicfarm since September 2025.</p>
-      <span class="stamp">ACTIVE</span>
-    </article>
-  </section>
+      <section class="file" id="file-location">
+        <a class="backdrop" href="#" aria-label="Close"></a>
+        <article class="paper airmail">
+          <a class="close" href="#" aria-label="Close">✕</a>
+          <p class="kicker">LOCATION</p>
+          <h2>ISTANBUL</h2>
+          <p>I am based in Istanbul, Türkiye.</p>
+          <span class="stamp">LOCATED</span>
+        </article>
+      </section>
 
-  <section class="file" id="file-contact">
-    <a class="backdrop" href="#" aria-label="Close"></a>
-    <article class="paper fax">
-      <a class="close" href="#" aria-label="Close">✕</a>
-      <p class="kicker">INCOMING FAX</p>
-      <h2>CONTACT ME</h2>
-      <p><a id="email" href="mailto:suleimanmubarak@gmail.com">suleimanmubarak@gmail.com</a></p>
-      <button id="copy" type="button">Copy email</button>
-    </article>
-  </section>
+      <section class="file" id="file-education">
+        <a class="backdrop" href="#" aria-label="Close"></a>
+        <article class="paper diploma">
+          <a class="close" href="#" aria-label="Close">✕</a>
+          <p class="kicker">ÜSKÜDAR UNIVERSITY</p>
+          <h2>SOFTWARE ENGINEERING</h2>
+          <p>I graduated as a software engineer from Üsküdar University in Istanbul.</p>
+          <span class="stamp">GRADUATED</span>
+        </article>
+      </section>
 
-  <section class="file" id="file-projects">
-    <a class="backdrop" href="#" aria-label="Close"></a>
-    <article class="paper aged">
-      <a class="close" href="#" aria-label="Close">✕</a>
-      <p class="kicker">PROJECTS</p>
-      <h2>STILL BEING WRITTEN</h2>
-      <p>My projects will be on this page soon.</p>
-      <span class="stamp">IN PROGRESS</span>
-    </article>
-  </section>
+      <section class="file" id="file-intern">
+        <a class="backdrop" href="#" aria-label="Close"></a>
+        <article class="paper lined">
+          <a class="close" href="#" aria-label="Close">✕</a>
+          <p class="kicker">MAY 2025 TO SEPTEMBER 2025</p>
+          <h2>INTERN AT LOGICFARM</h2>
+          <p>I joined Logicfarm as an intern on May 1, 2025.</p>
+          <p>In September 2025 it became a full-time job.</p>
+          <span class="stamp">HIRED</span>
+        </article>
+      </section>
+
+      <section class="file" id="file-job">
+        <a class="backdrop" href="#" aria-label="Close"></a>
+        <article class="paper graph">
+          <a class="close" href="#" aria-label="Close">✕</a>
+          <p class="kicker">SEPTEMBER 2025 TO NOW</p>
+          <h2>FULL TIME AT LOGICFARM</h2>
+          <p>I have been a full-time software engineer at Logicfarm since September 2025.</p>
+          <span class="stamp">ACTIVE</span>
+        </article>
+      </section>
+
+      <section class="file" id="file-projects">
+        <a class="backdrop" href="#" aria-label="Close"></a>
+        <article class="paper aged">
+          <a class="close" href="#" aria-label="Close">✕</a>
+          <p class="kicker">PROJECTS</p>
+          <h2>STILL BEING WRITTEN</h2>
+          <p>My projects will be on this page soon.</p>
+          <span class="stamp">IN PROGRESS</span>
+        </article>
+      </section>
+
+      <section class="file" id="file-contact">
+        <a class="backdrop" href="#" aria-label="Close"></a>
+        <article class="paper fax">
+          <a class="close" href="#" aria-label="Close">✕</a>
+          <p class="kicker">INCOMING FAX</p>
+          <h2>CONTACT ME</h2>
+          <p><a id="email" href="mailto:suleimanmubarak@gmail.com">suleimanmubarak@gmail.com</a></p>
+          <button id="copy" type="button">Copy email</button>
+        </article>
+      </section>
+
+    </div>
+
+    <div class="turns">
+      <button class="back" type="button">&larr; Back</button>
+      <button class="next" type="button">Next &rarr;</button>
+    </div>
+
+  </div>
 
   <script>
     const copy = document.getElementById("copy");
@@ -173,6 +205,47 @@
         copy.textContent = "Press Ctrl/Cmd + C";
       }
       setTimeout(() => (copy.textContent = "Copy email"), 2000);
+    };
+
+    // Phones: the case file. The page whose #id is in the URL is on top of the stack.
+    const caseFile = document.querySelector(".case");
+    const files = [...document.querySelectorAll(".file")];
+    const pins = document.querySelectorAll(".timeline a");
+    const back = document.querySelector(".back");
+    const next = document.querySelector(".next");
+    let page = 0;
+
+    function showPage() {
+      page = Math.max(0, files.findIndex((file) => "#" + file.id === location.hash));
+      files.forEach((file, i) => {
+        file.classList.toggle("current", i === page);
+        file.classList.toggle("turned", i < page);
+        pins[i].setAttribute("aria-current", i === page);
+      });
+      back.disabled = page === 0;
+      next.disabled = page === files.length - 1;
+    }
+    function turn(step) {
+      if (files[page + step]) location.hash = files[page + step].id;
+    }
+    showPage();
+    addEventListener("hashchange", showPage);
+    back.onclick = () => turn(-1);
+    next.onclick = () => turn(1);
+
+    // Break the seal, or close the file again with the X
+    document.querySelector(".cover").onclick = () => caseFile.classList.add("open");
+    document.querySelectorAll(".close").forEach((x) => {
+      x.onclick = () => caseFile.classList.remove("open");
+    });
+
+    // Swipe to turn the page
+    const pages = document.querySelector(".pages");
+    let startX = 0;
+    pages.ontouchstart = (e) => (startX = e.touches[0].clientX);
+    pages.ontouchend = (e) => {
+      const moved = e.changedTouches[0].clientX - startX;
+      if (caseFile.classList.contains("open") && Math.abs(moved) > 50) turn(moved < 0 ? 1 : -1);
     };
   </script>
 

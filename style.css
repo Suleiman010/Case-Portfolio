@@ -369,38 +369,236 @@ main {
 	bottom: 40px;
 }
 
-/* Phones + tablets: cards in a simple grid, no strings */
+/* ---------- Case file: phones + small tablets only ---------- */
+
+.cover,
+.turns,
+.timeline {
+	display: none;
+}
+
 @media (max-width: 900px) {
-	main {
-		padding-bottom: 100px; /* room for the fax + typewriter paper */
-	}
-	.board {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 16px;
-		width: 100%;
-		aspect-ratio: auto;
-		padding: 16px;
-		font-size: 13px;
-	}
-	.card {
-		position: relative;
-		inset: 0;
-		width: auto;
-	}
-	.card:first-child {
-		grid-column: span 2;
-	}
-	.card .photo {
-		height: 180px;
-		aspect-ratio: auto;
-	}
-	.strings {
+	/* No room here, just the title and the case file */
+	.board,
+	.hint,
+	.desk,
+	.backdrop {
 		display: none;
 	}
-	.device {
-		width: min(40vw, 200px);
-		font-size: 12px;
+	html {
+		overflow: hidden;
+	}
+	body {
+		height: 100dvh;
+		min-height: 0;
+		grid-template-rows: auto 1fr;
+		overflow: clip; /* the swinging cover must not make the page scroll */
+	}
+	main {
+		padding: 16px 16px 32px;
+	}
+	.case {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		min-height: 0;
+		margin: 0 12px 12px;
+		background: #c9a765;
+		box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+	}
+
+	/* Cover: swings open like a folder */
+	.cover {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		display: grid;
+		place-content: center;
+		justify-items: center;
+		gap: 12px;
+		border: 0;
+		color: inherit;
+		font: inherit;
+		transform-origin: left;
+		transition: transform 0.7s ease-out;
+	}
+	.cover strong {
+		font-size: 24px;
+	}
+	.open .cover {
+		transform: perspective(1200px) rotateY(-95deg);
+		visibility: hidden;
+		transition:
+			transform 0.7s 0.35s ease-in,
+			visibility 0s 1.05s;
+	}
+
+	/* Everything inside is hidden while the file is closed */
+	.case:not(.open) :is(.file, .turns, .timeline) {
+		visibility: hidden;
+		transition: visibility 0s 0.7s;
+	}
+
+	/* Wax seal: two halves on a red string */
+	.seal {
+		position: relative;
+		width: calc(100vw - 24px);
+		height: 110px;
+		margin: 24px 0;
+		background: linear-gradient(#c62828, #c62828) center / 100% 3px no-repeat;
+		transition: background-size 0.3s 0.6s;
+	}
+	.seal::before,
+	.seal::after {
+		content: "SM";
+		position: absolute;
+		left: calc(50% - 55px);
+		width: 110px;
+		border-radius: 50%;
+		background: radial-gradient(circle, #a51d1d 52%, #c62828 54% 62%, #951818 64%);
+		color: #f0b5b0;
+		font-size: 30px;
+		font-weight: bold;
+		line-height: 110px;
+		transition: 0.3s 0.6s;
+	}
+	.seal::before {
+		clip-path: polygon(0 0, 56% 0, 44% 35%, 55% 60%, 46% 100%, 0 100%);
+	}
+	.seal::after {
+		clip-path: polygon(100% 0, 56% 0, 44% 35%, 55% 60%, 46% 100%, 100% 100%);
+	}
+	.open .seal {
+		background-size: 0 3px;
+		transition-delay: 0s;
+	}
+	.open .seal::before {
+		transform: translate(-50px, 30px) rotate(-30deg);
+		opacity: 0;
+		transition-delay: 0s;
+	}
+	.open .seal::after {
+		transform: translate(50px, 30px) rotate(30deg);
+		opacity: 0;
+		transition-delay: 0s;
+	}
+
+	/* Pages: a stack. Turned pages flip over the left edge, like paper */
+	.pages {
+		flex: 1;
+		min-height: 0;
+		display: grid;
+		perspective: 1200px;
+		touch-action: pan-y pinch-zoom;
+	}
+	.file,
+	.file:target {
+		position: relative;
+		z-index: 0;
+		display: grid;
+		grid-area: 1 / 1;
+		padding: 28px 20px 12px 14px;
+		overflow-y: auto;
+		background: none;
+		animation: none;
+		visibility: hidden;
+		transform-origin: left;
+		backface-visibility: hidden;
+		transition:
+			transform 0.5s,
+			visibility 0s 0.5s;
+	}
+	.file.current {
+		z-index: 1;
+		visibility: visible;
+		transition: transform 0.5s;
+	}
+	.file.turned {
+		z-index: 2;
+		transform: rotateY(-95deg);
+	}
+	.paper {
+		margin: auto;
+		min-height: 100%;
+		padding-inline: 24px;
+		box-shadow: /* the pages underneath */
+			3px 3px 0 #f4ecd8,
+			4px 4px 0 #a8905c,
+			7px 7px 0 #f4ecd8,
+			8px 8px 0 #a8905c;
+		animation: none;
+	}
+	.close {
+		top: 0;
+		right: 4px;
+		padding: 10px;
+	}
+	.stamp {
+		animation: none;
+	}
+	.open .current .stamp {
+		animation: stamp 0.3s 0.6s forwards; /* lands again on every page you turn to */
+	}
+	.turned .stamp {
+		opacity: 1;
+		transform: rotate(-12deg);
+	}
+	#email {
+		font-size: min(16px, 4vw);
+	}
+
+	.open .current:first-child .stamp {
+		animation-delay: 1.2s; /* after the cover is open */
+	}
+
+	.turns {
+		display: flex;
+		justify-content: space-between;
+		padding: 4px 14px;
+	}
+	.turns button {
+		padding: 10px;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		font-weight: bold;
+	}
+	.turns button:disabled {
+		opacity: 0.3;
+	}
+
+	/* Timeline: a red string with a pin for each page */
+	.timeline {
+		display: flex;
+		padding: 14px 0 0;
+		background: linear-gradient(#c62828, #c62828) center 21px / 86% 2px no-repeat;
+	}
+	.timeline a {
+		flex: 1;
+		color: inherit;
+		font-size: min(14px, 2.5vw);
+		text-align: center;
+		text-decoration: none;
+	}
+	.timeline a::before {
+		content: "";
+		display: block;
+		width: 16px;
+		height: 16px;
+		margin: 0 auto 8px;
+		border: 2px solid #c62828;
+		border-radius: 50%;
+		background: #fff;
+		transition: transform 0.2s;
+	}
+	.timeline [aria-current="true"] {
+		font-weight: bold;
+	}
+	.timeline [aria-current="true"]::before {
+		background: #c62828;
+		transform: scale(1.3);
 	}
 }
 
@@ -410,5 +608,6 @@ main {
 	*::after {
 		animation-duration: 0.01s !important;
 		animation-delay: 0s !important;
+		transition: none !important;
 	}
 }
